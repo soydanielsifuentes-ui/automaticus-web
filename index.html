@@ -330,20 +330,13 @@ a{color:inherit}
 .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .pan.pk-on .pan-h{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)}
 .fxw{display:flex;flex-direction:column;gap:12px;min-width:0}.fxw .fx{margin-top:2px}.fx-q{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:400;color:var(--dim);margin:0}.fx-q svg{width:15px;height:15px;fill:none;stroke:currentColor;opacity:.8;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}.fx{border-radius:16px;background:#0D171B;border:1px solid var(--line);padding:16px;display:flex;flex-direction:column;justify-content:flex-start;gap:16px;flex:1;min-height:clamp(200px,28vh,260px)}
-.fx-sel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.fx-sel button{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:7px;text-align:left;min-width:0;border:1px solid var(--line);background:#0D171B;color:var(--mute);font:inherit;padding:12px 12px 12px;border-radius:12px;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
-.fx-sel button:hover{border-color:var(--line2);color:var(--ink)}
-.fx-sel button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.fx-sel i{flex:none;width:14px;height:14px;border-radius:50%;border:1.5px solid #3A4A51;display:grid;place-items:center;transition:.2s}
-.fx-sel i::after{content:"";width:6px;height:6px;border-radius:50%;background:transparent;transition:.2s}
-.fx-k{display:flex;align-items:center;justify-content:space-between;gap:7px;width:100%;min-height:16px}
-.fx-sel b{font-size:13px;font-weight:600;line-height:1.2;letter-spacing:-.005em;color:inherit;white-space:nowrap}
-
-.fx-sel em{font-style:normal;font-size:10px;font-weight:500;line-height:1;padding:3px 7px;border-radius:999px;background:rgba(12,192,223,.12);color:var(--acc2);white-space:nowrap}
-.fx-sel button[aria-selected=true]{border-color:var(--acc);background:#0E2A31;color:var(--ink)}
-.fx-sel button[aria-selected=true] i{border-color:var(--acc)}
-.fx-sel button[aria-selected=true] i::after{background:var(--acc)}
-.fx-sel button[aria-selected=true]::after{content:"";position:absolute;left:50%;bottom:-7px;width:12px;height:12px;background:#0E2A31;border-right:1px solid var(--acc);border-bottom:1px solid var(--acc);transform:translateX(-50%) rotate(45deg)}
+.fx-sel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;border-radius:12px;background:#0A1316;border:1px solid var(--line)}
+.fx-sel button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:44px;padding:6px 8px;border:1px solid transparent;border-radius:9px;background:none;color:var(--mute);font:inherit;text-align:center;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.fx-sel button:hover{color:var(--ink);background:rgba(255,255,255,.03)}
+.fx-sel button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.fx-sel b{font-size:13px;font-weight:600;line-height:1.15;color:inherit;white-space:nowrap}
+.fx-sel em{font-style:normal;font-size:10px;font-weight:500;line-height:1;color:var(--acc2);white-space:nowrap}
+.fx-sel button[aria-selected=true]{background:#0E2A31;border-color:rgba(12,192,223,.55);color:var(--ink)}
 .fx-run{flex:1;display:flex;align-items:center;justify-content:space-between}
 .fx-n{flex:0 1 96px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
 .fx-n .ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:#16232A;border:1px solid var(--line2);transition:.35s}
@@ -404,9 +397,9 @@ a{color:inherit}
 .pkc .tx{padding:12px 14px 14px}
 .pkc h5{font:600 16px var(--h);margin:0 0 4px}
 .pkc p{color:var(--mute);font-size:13.5px;line-height:1.45}
-@media(max-width:1000px){.pk{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:901px) and (max-width:1060px){.fx-sel{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}.fx-sel button[aria-selected=true]::after{display:none}}
+@media(max-width:1000px){.pk{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:901px) and (max-width:1060px){.fx-sel{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.pan.pk-on .pan-h{grid-template-columns:minmax(0,1fr)}.tabs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}.tabs button{flex:none;scroll-snap-align:start;font-size:15px}.tabs button em{display:none}.pan-h{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:620px){.pk,.pan.pk-on ul.b{grid-template-columns:minmax(0,1fr)}.fx-sel{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}.fx-sel button{padding:11px 10px 10px}.fx-sel button[aria-selected=true]::after{display:none}.fx-sel b{font-size:12.5px}.fx-run{overflow-x:auto;justify-content:flex-start;gap:4px;padding-bottom:4px}.fx-n{flex:0 0 84px}.fx-w{flex:0 0 18px}}
+@media(max-width:620px){.pk,.pan.pk-on ul.b{grid-template-columns:minmax(0,1fr)}.fx-sel{grid-template-columns:repeat(2,minmax(0,1fr))}.fx-sel b{font-size:12.5px}.fx-run{overflow-x:auto;justify-content:flex-start;gap:4px;padding-bottom:4px}.fx-n{flex:0 0 84px}.fx-w{flex:0 0 18px}}
 </style>
 <section id="servicios" class="band fit">
   <div class="wrap">
@@ -814,7 +807,7 @@ const FLOWS=[
  {n:"RAG Agent",a:"Documentos",d:"Un asistente entrenado en tus documentos, catálogos y políticas. Tu equipo pregunta y obtiene la respuesta al instante.",s:[["whatsapp","Tu equipo pregunta"],["googledrive","Busca en tus documentos"],["claude","Encuentra la respuesta"],["check","Responde con la fuente"]]},
  {n:"Automatización 360",a:"Toda la empresa",d:"Conecta todas las áreas de tu negocio en un solo sistema: nada se vuelve a copiar a mano.",t:"El más completo",s:[["cart","Entra un pedido"],["googlesheets","Registro y aviso a producción"],["bill","Factura automática"],["whatsapp","Estatus al cliente"],["chart","Reporte al dueño"]]}];
 let fi=0,ftm=null;
-const flowHTML=()=>'<div class="fxw"><p class="fx-q" id="fxq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L4.6 14a1.5 1.5 0 0 1 2.5-1.7L9 15"/></svg>Elige una automatización para ver cómo funciona</p><div class="fx-sel" role="tablist" aria-labelledby="fxq">'+FLOWS.map((f,i)=>'<button type="button" role="tab" aria-selected="'+(i===fi)+'" data-f="'+i+'"><span class="fx-k"><i aria-hidden="true"></i>'+(f.t?'<em>'+f.t+'</em>':'')+'</span><b>'+f.n+'</b></button>').join('')+'</div><div class="fx"><div class="fx-i"><h4 id="fxn"></h4><p class="fx-d" id="fxd"></p></div><div class="fx-run" id="fxrun"></div></div></div>';
+const flowHTML=()=>'<div class="fxw"><p class="fx-q" id="fxq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L4.6 14a1.5 1.5 0 0 1 2.5-1.7L9 15"/></svg>Elige una automatización para ver cómo funciona</p><div class="fx-sel" role="tablist" aria-labelledby="fxq">'+FLOWS.map((f,i)=>'<button type="button" role="tab" aria-selected="'+(i===fi)+'" data-f="'+i+'"><b>'+f.n+'</b>'+(f.t?'<em>'+f.t+'</em>':'')+'</button>').join('')+'</div><div class="fx"><div class="fx-i"><h4 id="fxn"></h4><p class="fx-d" id="fxd"></p></div><div class="fx-run" id="fxrun"></div></div></div>';
 const drawFlow=()=>{const f=FLOWS[fi],r=$("#fxrun");if(!r)return;clearInterval(ftm);
   r.innerHTML=f.s.map((n,i)=>(i?'<span class="fx-w"><i></i></span>':'')+'<div class="fx-n"><span class="ic">'+nico(n[0])+'</span><small>'+n[1]+'</small></div>').join('');
   $("#fxd").textContent=f.d;$("#fxn").textContent=f.n;$$(".fx-sel button").forEach(b=>b.setAttribute("aria-selected",+b.dataset.f===fi));
