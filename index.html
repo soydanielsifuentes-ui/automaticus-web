@@ -340,7 +340,7 @@ a{color:inherit}
 .fx-run{position:relative;flex:1;display:flex;align-items:flex-start;justify-content:space-between;padding-top:6px}
 .fx-rail{position:absolute;top:29px;height:2px;background:#22323A;border-radius:2px;pointer-events:none;z-index:0}
 .fx-fill{position:absolute;left:0;top:0;height:2px;width:0;border-radius:2px;background:var(--acc);box-shadow:0 0 6px rgba(12,192,223,.7);transition:width .65s cubic-bezier(.45,0,.2,1)}
-.fx-fill::after{content:"";position:absolute;inset:-1px 0;border-radius:2px;background:linear-gradient(90deg,transparent 0,rgba(230,251,255,0) 30%,rgba(230,251,255,.95) 50%,rgba(230,251,255,0) 70%,transparent 100%);background-size:90px 100%;background-repeat:repeat-x;animation:fxcur .8s linear infinite}
+.fx-fill::after{content:"";position:absolute;inset:-1px 0;border-radius:2px;background:linear-gradient(90deg,transparent 0,rgba(230,251,255,0) 30%,rgba(230,251,255,.95) 50%,rgba(230,251,255,0) 70%,transparent 100%);background-size:90px 100%;background-repeat:repeat-x;opacity:0;transition:opacity .2s}.fx-fill.mv::after{opacity:1;animation:fxcur .8s linear infinite}
 @keyframes fxcur{to{background-position:90px 0}}
 .fx-n{position:relative;z-index:1;flex:0 1 96px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:9px;text-align:center}
 .fx-n .ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:#16232A;border:1px solid var(--line2);transition:.35s}
@@ -822,7 +822,7 @@ const drawFlow=()=>{const f=FLOWS[fi],r=$("#fxrun");if(!r)return;clearInterval(f
   clearTimeout(ftt);
   const lit=i=>{ns.forEach(n=>n.classList.remove("on"));ns[i].classList.add("on","ok")};
   const step=()=>{clearTimeout(ftt);if(k===0){ns.forEach(n=>n.classList.remove("on","ok"));fk=0;fxFill(0);lit(0)}
-    else if(k<ns.length){const i=k;ns.forEach(n=>n.classList.remove("on"));fk=i;fxFill(i);ftt=setTimeout(()=>lit(i),650)}
+    else if(k<ns.length){const i=k,fl=r.querySelector(".fx-fill");ns.forEach(n=>n.classList.remove("on"));fk=i;fl.classList.add("mv");fxFill(i);ftt=setTimeout(()=>{fl.classList.remove("mv");lit(i)},650)}
     else if(k===ns.length){ns.forEach(n=>n.classList.remove("on"))}k=(k+1)%(ns.length+2)};
   if(RM){ns.forEach(n=>n.classList.add("ok"));fk=ns.length-1;fxFill(fk)}else{step();ftm=setInterval(step,1200)}};
 const tabs=$("#tabs"),pan=$("#pan");
