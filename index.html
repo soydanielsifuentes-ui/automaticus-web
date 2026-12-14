@@ -329,7 +329,7 @@ a{color:inherit}
 .svc{display:flex;flex-direction:column;gap:14px;margin-top:clamp(20px,3vh,32px)}
 .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .pan.pk-on .pan-h{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)}
-.fxw{display:flex;flex-direction:column;gap:12px;min-width:0}.fxw .fx{margin-top:2px}.fx-q{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--ink);margin:0}.fx-q svg{width:17px;height:17px;fill:none;stroke:var(--acc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}.fx{border-radius:16px;background:#0D171B;border:1px solid var(--line);padding:16px;display:flex;flex-direction:column;justify-content:center;gap:14px;flex:1;min-height:clamp(180px,26vh,240px)}
+.fxw{display:flex;flex-direction:column;gap:12px;min-width:0}.fxw .fx{margin-top:2px}.fx-q{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:400;color:var(--dim);margin:0}.fx-q svg{width:15px;height:15px;fill:none;stroke:currentColor;opacity:.8;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}.fx{border-radius:16px;background:#0D171B;border:1px solid var(--line);padding:16px;display:flex;flex-direction:column;justify-content:flex-start;gap:16px;flex:1;min-height:clamp(200px,28vh,260px)}
 .fx-sel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .fx-sel button{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:7px;text-align:left;min-width:0;border:1px solid var(--line);background:#0D171B;color:var(--mute);font:inherit;padding:14px 12px 12px;border-radius:12px;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
 .fx-sel button:hover{border-color:var(--line2);color:var(--ink)}
@@ -355,7 +355,7 @@ a{color:inherit}
 .fx-w{flex:1 1 20px;height:2px;background:#22323A;margin-top:-34px;position:relative;overflow:hidden}
 .fx-w i{position:absolute;inset:0;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .6s ease}
 .fx-w.on i{transform:scaleX(1)}
-.fx-d{color:var(--mute);font-size:14px;margin:0;min-height:2.9em}
+.fx-i{padding-bottom:14px;border-bottom:1px solid var(--line)}.fx-i h4{font-size:16px;font-weight:600;margin:0 0 4px;color:var(--ink)}.fx-d{color:var(--mute);font-size:14px;line-height:1.5;margin:0;min-height:3em}
 .tabs button{display:flex;align-items:center;gap:13px;text-align:left;border:1px solid transparent;background:none;color:var(--mute);font:500 16px var(--b);padding:10px 16px;border-radius:14px;cursor:pointer;transition:.25s;min-height:48px;border-color:var(--line)}
 .tabs button svg{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .tabs button:hover{background:rgba(255,255,255,.03);color:var(--ink)}
@@ -814,10 +814,10 @@ const FLOWS=[
  {n:"RAG Agent",a:"Documentos",d:"Un asistente entrenado en tus documentos, catálogos y políticas. Tu equipo pregunta y obtiene la respuesta al instante.",s:[["whatsapp","Tu equipo pregunta"],["googledrive","Busca en tus documentos"],["claude","Encuentra la respuesta"],["check","Responde con la fuente"]]},
  {n:"Automatización 360",a:"Toda la empresa",d:"Conecta todas las áreas de tu negocio en un solo sistema: nada se vuelve a copiar a mano.",t:"El más completo",s:[["cart","Entra un pedido"],["googlesheets","Registro y aviso a producción"],["bill","Factura automática"],["whatsapp","Estatus al cliente"],["chart","Reporte al dueño"]]}];
 let fi=0,ftm=null;
-const flowHTML=()=>'<div class="fxw"><p class="fx-q" id="fxq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L4.6 14a1.5 1.5 0 0 1 2.5-1.7L9 15"/></svg>Elige una automatización para ver cómo funciona</p><div class="fx-sel" role="tablist" aria-labelledby="fxq">'+FLOWS.map((f,i)=>'<button type="button" role="tab" aria-selected="'+(i===fi)+'" data-f="'+i+'"><span class="fx-k"><i aria-hidden="true"></i><small>'+f.a+'</small></span><b>'+f.n+'</b>'+(f.t?'<em>'+f.t+'</em>':'')+'</button>').join('')+'</div><div class="fx"><div class="fx-run" id="fxrun"></div><p class="fx-d" id="fxd"></p></div></div>';
+const flowHTML=()=>'<div class="fxw"><p class="fx-q" id="fxq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L4.6 14a1.5 1.5 0 0 1 2.5-1.7L9 15"/></svg>Elige una automatización para ver cómo funciona</p><div class="fx-sel" role="tablist" aria-labelledby="fxq">'+FLOWS.map((f,i)=>'<button type="button" role="tab" aria-selected="'+(i===fi)+'" data-f="'+i+'"><span class="fx-k"><i aria-hidden="true"></i><small>'+f.a+'</small></span><b>'+f.n+'</b>'+(f.t?'<em>'+f.t+'</em>':'')+'</button>').join('')+'</div><div class="fx"><div class="fx-i"><h4 id="fxn"></h4><p class="fx-d" id="fxd"></p></div><div class="fx-run" id="fxrun"></div></div></div>';
 const drawFlow=()=>{const f=FLOWS[fi],r=$("#fxrun");if(!r)return;clearInterval(ftm);
   r.innerHTML=f.s.map((n,i)=>(i?'<span class="fx-w"><i></i></span>':'')+'<div class="fx-n"><span class="ic">'+nico(n[0])+'</span><small>'+n[1]+'</small></div>').join('');
-  $("#fxd").textContent=f.d;$$(".fx-sel button").forEach(b=>b.setAttribute("aria-selected",+b.dataset.f===fi));
+  $("#fxd").textContent=f.d;$("#fxn").textContent=f.n;$$(".fx-sel button").forEach(b=>b.setAttribute("aria-selected",+b.dataset.f===fi));
   const ns=[...r.querySelectorAll(".fx-n")],ws=[...r.querySelectorAll(".fx-w")];let k=0;
   const step=()=>{if(k===0){ns.forEach(n=>n.classList.remove("on","ok"));ws.forEach(w=>w.classList.remove("on"))}
     if(k<ns.length){if(k)ws[k-1].classList.add("on");ns.forEach(n=>n.classList.remove("on"));ns[k].classList.add("on","ok")}k=(k+1)%(ns.length+2)};
