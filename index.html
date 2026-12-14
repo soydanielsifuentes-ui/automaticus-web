@@ -360,7 +360,7 @@ a{color:inherit}
 .tabs button[aria-selected=true]{background:var(--accs);border-color:var(--accl);color:var(--ink)}
 .tabs button[aria-selected=true] svg{stroke:var(--acc)}
 .tabs button em{margin-left:auto;font-style:normal;font-size:12px;color:var(--acc2);background:rgba(12,192,223,.14);padding:2px 8px;border-radius:999px}
-.pan{background:var(--s1);border:1px solid var(--line2);border-radius:24px;padding:clamp(18px,2.6vw,30px);animation:ld .5s ease}
+.pan{min-height:var(--panh,0);display:flex;flex-direction:column;justify-content:center;background:var(--s1);border:1px solid var(--line2);border-radius:24px;padding:clamp(18px,2.6vw,30px);animation:ld .5s ease}
 .pkbtn{margin-top:18px;width:100%;display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;text-align:left;padding:14px 18px;border-radius:16px;border:1px solid var(--accl);background:var(--accs);color:var(--ink);cursor:pointer;font:inherit;transition:background .25s,transform .25s}
 .pkbtn:hover{background:rgba(12,192,223,.2);transform:translateY(-1px)}
 .pkbtn b{font:600 16px var(--h)}
@@ -819,7 +819,7 @@ const railPos=()=>{const r=$("#fxrun");if(!r)return;const ns=[...r.querySelector
 let fk=0,ftt=0;const fxFill=k=>{const rl=$("#fxrun .fx-rail");if(rl&&rl._c)rl.firstChild.style.width=(rl._c[Math.max(0,Math.min(k,rl._c.length-1))]||0)+"px"};
 addEventListener("resize",()=>{railPos();fxFill(fk)});
 const FITS=["problema","servicios","metodologia","clientes","numeros"];
-const fitSecs=()=>{const on=innerWidth>=901&&innerHeight>=620;FITS.forEach(id=>{const s=document.getElementById(id),w=s&&s.querySelector(":scope>.wrap");if(!w)return;w.style.zoom="";w.style.maxWidth="";if(!on)return;const cs=getComputedStyle(s),av=innerHeight-40-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+const fitSecs=()=>{const on=innerWidth>=901&&innerHeight>=620;FITS.forEach(id=>{const s=document.getElementById(id),w=s&&s.querySelector(":scope>.wrap");if(!w)return;w.style.zoom="";w.style.maxWidth="";if(id==="servicios")panMax();if(!on)return;const cs=getComputedStyle(s),av=innerHeight-40-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
   const set=z=>{w.style.maxWidth=z<1?(1180/z)+"px":"";w.style.zoom=z<1?z.toFixed(4):""},fits=z=>{set(z);return w.getBoundingClientRect().height<=av};
   if(fits(1))return;let lo=.6,hi=1;for(let n=0;n<14;n++){const m=(lo+hi)/2;if(fits(m))lo=m;else hi=m}set(lo)});railPos();fxFill(fk)};
 const drawFlow=()=>{const f=FLOWS[fi],r=$("#fxrun");if(!r)return;clearInterval(ftm);
@@ -840,9 +840,11 @@ tabs.innerHTML=SV.map((s,i)=>'<button type="button" role="tab" id="t'+i+'" aria-
 const tb=$$("#tabs button"),NS=SV.length;
 const showS=i=>{const s=SV[i];tb.forEach((b,j)=>{b.setAttribute("aria-selected",i===j);b.tabIndex=i===j?0:-1});clearInterval(ftm);
   pan.innerHTML='<div class="pan'+(s.pk?' pk-on':'')+'"><div class="pan-h"><div><h3>'+s.n+'</h3><p class="d">'+s.d+'</p><ul class="b">'+s.b.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>'+(s.pk?flowHTML():'<div class="art">'+ART[s.k]+'</div>')+'</div></div>';
-  if(s.pk){drawFlow();$$(".fx-sel button").forEach(b=>b.onclick=()=>{fi=+b.dataset.f;drawFlow()})}};
+  if(s.pk){drawFlow();{const d=$("#fxd");if(d){let m=0;FLOWS.forEach(f=>{d.textContent=f.d;m=Math.max(m,d.offsetHeight)});d.textContent=FLOWS[fi].d;d.style.minHeight=m+"px"}}$$(".fx-sel button").forEach(b=>b.onclick=()=>{fi=+b.dataset.f;drawFlow()})}};
 tb.forEach((b,i)=>{b.onclick=()=>showS(i);b.onkeydown=e=>{if(e.key==="ArrowDown"||e.key==="ArrowRight"){e.preventDefault();const n=(i+1)%NS;showS(n);tb[n].focus()}if(e.key==="ArrowUp"||e.key==="ArrowLeft"){e.preventDefault();const n=(i+NS-1)%NS;showS(n);tb[n].focus()}}});
-showS(0);
+const panMax=()=>{const cur=tb.findIndex(b=>b.getAttribute("aria-selected")==="true"),fs=fi;pan.style.removeProperty("--panh");let m=0;
+  SV.forEach((_,i)=>{showS(i);const p=pan.querySelector(".pan");if(p)m=Math.max(m,p.offsetHeight)});fi=fs;showS(cur<0?0:cur);pan.style.setProperty("--panh",m+"px")};
+showS(0);panMax();
 
 /* metodología */
 const PH=[
