@@ -104,6 +104,8 @@ a{color:inherit}
 .stage{perspective:1600px;margin-top:clamp(56px,9vh,96px)}
 .scene{position:relative;max-width:1120px;margin:0 auto;transform-style:preserve-3d;transform:translateY(calc(max(0, .55 - var(--p,0)) * 60px)) rotateX(calc(max(0, .55 - var(--p,0)) * 46deg)) scale(calc(1 - max(0, .55 - var(--p,0)) * .2));transform-origin:50% 0;transition:transform .12s linear}
 @property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+.crv-defs{position:absolute;width:0;height:0;overflow:hidden}
+.frame.crv{filter:url(#crv)}
 .frame{position:relative;z-index:2;border-radius:18px;padding:1.5px;background:conic-gradient(from var(--ang),#0CC0DF,#3DDC97,#FFB547,#6EA8FF,#0CC0DF);animation:spin 8s linear infinite;box-shadow:0 0 0 1px rgba(255,255,255,.04),0 40px 120px -30px rgba(12,192,223,.45),0 60px 140px -50px rgba(0,0,0,.95)}
 @keyframes spin{to{--ang:360deg}}
 .frame::before{content:"";position:absolute;inset:-30px;z-index:-1;border-radius:40px;background:conic-gradient(from var(--ang),rgba(12,192,223,.35),rgba(61,220,151,.25),rgba(255,181,71,.25),rgba(110,168,255,.3),rgba(12,192,223,.35));filter:blur(40px);opacity:.55;animation:spin 8s linear infinite}
@@ -212,6 +214,7 @@ a{color:inherit}
     </div>
     <div class="stage ld" style="animation-delay:.38s">
       <div class="scene" aria-label="Ejemplo de un centro de control que administra toda la empresa">
+        <svg class="crv-defs" width="0" height="0" aria-hidden="true" focusable="false"><filter id="crv" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feImage id="crv-map" preserveAspectRatio="none" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" id="crv-dm" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
         <div class="side l" aria-hidden="true"><h6>Bandeja de mensajes</h6>
           <div class="cv on"><span class="av">AR</span><div>Ana Ruiz<small>WhatsApp · Cotización</small></div></div>
           <div class="cv"><span class="av">HB</span><div>Hotel Bahía<small>Correo · Pedido #1052</small></div></div>
@@ -817,6 +820,17 @@ const fitIco=r=>r.querySelectorAll(".ic svg").forEach(sv=>{try{const b=sv.getBBo
 const railPos=()=>{const r=$("#fxrun");if(!r)return;const ns=[...r.querySelectorAll(".fx-n .ic")],rl=r.querySelector(".fx-rail");if(!ns.length||!rl)return;const rb=r.getBoundingClientRect(),zk=(rb.width/r.offsetWidth)||1,c=ns.map(n=>{const b=n.getBoundingClientRect();return (b.left-rb.left+b.width/2)/zk+r.scrollLeft});rl.style.left=c[0]+"px";rl.style.width=(c[c.length-1]-c[0])+"px";rl._c=c.map(x=>x-c[0])};
 let fk=0,ftt=0;const fxFill=k=>{const rl=$("#fxrun .fx-rail");if(rl&&rl._c)rl.firstChild.style.width=(rl._c[Math.max(0,Math.min(k,rl._c.length-1))]||0)+"px"};
 addEventListener("resize",()=>{railPos();fxFill(fk)});
+const crvSetup=()=>{const fr=$(".frame"),f=$("#crv"),im=$("#crv-map"),dm=$("#crv-dm");if(!fr||!f)return;
+  const safari=/^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent);
+  if(safari||innerWidth<901){fr.classList.remove("crv");return}
+  const W=fr.offsetWidth,H=fr.offsetHeight,P=150,K=.075,cw=Math.round(W+2*P),ch=Math.round(H+2*P),cv=document.createElement("canvas");cv.width=cw;cv.height=ch;
+  const c=cv.getContext("2d"),d=c.createImageData(cw,ch),TW=W+2*P,TH=H+2*P,S=H*K*2;
+  for(let j=0;j<ch;j++){const y=-P+(j+.5)/ch*TH,yc=(y-H/2);for(let i=0;i<cw;i++){const x=-P+(i+.5)/cw*TW,u=Math.max(-1,Math.min(1,(x-W/2)/(W/2))),g=1-u*u,dy=yc*K*g,o=(j*cw+i)*4;
+    d.data[o]=128;d.data[o+1]=Math.max(0,Math.min(255,Math.round(128+dy/S*255)));d.data[o+2]=128;d.data[o+3]=255}}
+  c.putImageData(d,0,0);
+  [["x",-P],["y",-P],["width",TW],["height",TH]].forEach(([k,v])=>{f.setAttribute(k,v);im.setAttribute(k,v)});
+  im.setAttribute("href",cv.toDataURL());dm.setAttribute("scale",S.toFixed(2));fr.classList.add("crv")};
+crvSetup();addEventListener("resize",crvSetup);
 const FITS=["problema","servicios","metodologia","clientes","numeros"];
 const fitSecs=()=>{const on=innerWidth>=901&&innerHeight>=620;FITS.forEach(id=>{const s=document.getElementById(id),w=s&&s.querySelector(":scope>.wrap");if(!w)return;w.style.zoom="";w.style.maxWidth="";if(!on)return;const cs=getComputedStyle(s),av=innerHeight-40-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),h=w.offsetHeight;if(h>av){let z=av/h;w.style.maxWidth=(1180/z)+"px";w.style.zoom=z.toFixed(4);for(let n=0;n<4;n++){const h2=w.offsetHeight;if(h2<=av/z+.5)break;z=z*av/(h2*z);w.style.maxWidth=(1180/z)+"px";w.style.zoom=z.toFixed(4)}}});railPos();fxFill(fk)};
 const drawFlow=()=>{const f=FLOWS[fi],r=$("#fxrun");if(!r)return;clearInterval(ftm);
