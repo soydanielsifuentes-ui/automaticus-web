@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Automaticus</title>
-<meta name="claude:search" content="Sitio web de Automaticus, agencia de automatización de empresas con IA para PyMEs. Presenta servicios (automatización de procesos, chatbots, páginas web, Software/Apps), una metodología en cinco fases, clientes actuales, una calculadora de ahorro de tiempo y preguntas frecuentes. Estética oscura de producto SaaS con acento cian y logotipo pixelado.">
+<meta name="claude:search" content="Sitio web de Automaticus, agencia de automatización de empresas con IA para PyMEs. Presenta servicios (automatización de procesos, páginas web, Software/Apps, creación de contenido), una metodología en cinco fases, clientes actuales, una calculadora de ahorro de tiempo y preguntas frecuentes. Estética oscura de producto SaaS con acento cian y logotipo pixelado.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20viewBox%3D%22259%20-5%2090%2090%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20aria-hidden%3D%22true%22%3E%3Cpath%20fill%3D%22%230CC0DF%22%20d%3D%22M298%201h12v18h-12zM286%2019h36v12h-36zM275%2031h11v1h-11zM298%2031h12v17h-12zM298%2048h11v1h-11zM274%2032h12v34h-12zM275%2066h11v1h-11zM322%2031h12v36h-12zM286%2067h36v12h-36z%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -327,7 +327,7 @@ a{color:inherit}
 <style>
 #servicios{background:var(--bg2);border-block:1px solid var(--line)}
 .svc{display:flex;flex-direction:column;gap:14px;margin-top:clamp(20px,3vh,32px)}
-.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .pan.pk-on .pan-h{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)}
 .fx{border-radius:16px;background:#0D171B;border:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:14px;min-height:clamp(220px,34vh,300px)}
 .fx-sel{display:flex;flex-wrap:wrap;gap:6px}
@@ -405,7 +405,7 @@ a{color:inherit}
     <div class="rv">
       <div class="kick"><i></i>Servicios</div>
       <h2>Lo que construimos.</h2>
-      <p class="lede">Cinco frentes que se combinan según el proceso que te cuesta tiempo o dinero.</p>
+      <p class="lede">Cuatro frentes que se combinan según el proceso que te cuesta tiempo o dinero.</p>
     </div>
     <div class="svc rv">
       <div class="tabs" role="tablist" aria-label="Servicios" id="tabs"></div>
@@ -795,7 +795,6 @@ const ART={
 };
 const SV=[
  {k:"auto",n:"Automatización de procesos",d:"Conectamos las herramientas que ya usas para que la información fluya sola, sin copiar y pegar.",b:["Formularios, hojas, correo y WhatsApp en un solo flujo","Avisos automáticos cuando se acerca una fecha clave","Cada dato se captura una sola vez","Un tablero con el estatus real de la operación"],pk:true},
- {k:"chat",n:"Chatbots",d:"Atienden por WhatsApp, web o correo las 24 horas, con el tono y las reglas de tu negocio.",b:["Responden, califican y agendan solos","Entrenados con tus documentos y políticas","Escalan a una persona cuando hace falta","Dejan todo registrado en tu sistema"]},
  {k:"web",n:"Páginas web",d:"Sitios rápidos y claros, pensados para convertir la visita en una conversación.",b:["Carga rápida y lectura cómoda en celular","Conectada al chatbot de WhatsApp","Medición desde el primer día","Contenido que tú puedes editar"]},
  {k:"app",n:"Software/Apps",d:"Cuando no existe la herramienta que necesitas, la construimos a la medida de tu proceso.",b:["Portales, tableros y sistemas internos","Apps para equipo en campo","Integración con lo que ya tienes","Entregado por etapas, con pruebas contigo"]},
  {k:"cont",n:"Creación de contenido",d:"Contenido para redes sociales, blog y correo, hecho con IA y revisado por personas, siempre con la voz de tu marca.",b:["Calendario mensual de publicaciones","Posts, carruseles y textos para redes","Newsletters y artículos de blog","Publicación programada en automático"]}];
@@ -861,7 +860,7 @@ IDS.forEach(id=>$("#"+id).addEventListener("input",calc));calc();
 
 /* faq */
 const FQ=[
- ["General","¿Qué hace exactamente Automaticus?","Automatizamos procesos de empresas con inteligencia artificial. Construimos cuatro cosas: automatización de procesos, chatbots, páginas web y Software/Apps a la medida. Todo conectado a las herramientas que ya usas, no en lugar de ellas."],
+ ["General","¿Qué hace exactamente Automaticus?","Automatizamos procesos de empresas con inteligencia artificial. Trabajamos en cuatro frentes: automatización de procesos, páginas web, Software/Apps a la medida y creación de contenido. Todo conectado a las herramientas que ya usas, no en lugar de ellas."],
  ["General","¿Qué procesos se pueden automatizar?","Casi cualquier tarea repetitiva con reglas claras: contestar preguntas frecuentes, capturar pedidos, agendar y confirmar citas, cobrar, facturar, dar seguimiento a prospectos, pedir reseñas y armar reportes."],
  ["General","¿Para qué tipo de negocios funciona?","Para cualquiera que tenga tareas repetitivas y datos que alguien copia a mano: hoteles y rentas, clínicas, imprentas, agencias, talleres, restaurantes, despachos. Si tu equipo pasa horas moviendo información de un lado a otro, aplica."],
  ["General","¿La automatización reemplaza a mi equipo?","No. Es una mejora para tu equipo: le quita el trabajo repetitivo para que rinda más en lo que sí requiere a una persona, como atender, vender y resolver."],
