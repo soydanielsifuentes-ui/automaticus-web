@@ -29,7 +29,7 @@ a{color:inherit}
 .band{position:relative;padding-block:clamp(40px,7.5vh,96px)}
 @media(max-height:860px) and (min-width:901px){.lede{font-size:16px;max-width:86ch}.note{margin-top:10px}.kick{margin-bottom:8px}}
 @media(min-width:901px) and (min-height:620px){.fit{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center}.fit>.wrap{width:100%}}
-@media(min-width:901px) and (min-height:620px){#problema,#servicios,#metodologia,#clientes,#numeros{min-height:calc(100vh - 40px);min-height:calc(100svh - 40px);padding-top:clamp(32px,6vh,72px);padding-bottom:calc(44px + clamp(32px,6vh,72px))}}
+@media(min-width:901px) and (min-height:620px){#problema,#servicios,#metodologia,#clientes,#numeros{min-height:calc(100vh - 40px);min-height:calc(100svh - 40px);padding-top:clamp(28px,4.5vh,72px);padding-bottom:calc(44px + clamp(28px,4.5vh,72px))}}
 .kick{display:inline-flex;align-items:center;gap:9px;color:var(--acc2);font-size:14px;font-weight:500;margin-bottom:16px}
 .kick i{width:8px;height:8px;background:var(--acc);display:block;box-shadow:10px 0 0 rgba(12,192,223,.45),20px 0 0 rgba(12,192,223,.18);margin-right:20px}
 .lede{color:var(--mute);font-size:clamp(16px,1.5vw,18px);max-width:64ch;margin-top:12px}
@@ -818,7 +818,9 @@ const railPos=()=>{const r=$("#fxrun");if(!r)return;const ns=[...r.querySelector
 let fk=0,ftt=0;const fxFill=k=>{const rl=$("#fxrun .fx-rail");if(rl&&rl._c)rl.firstChild.style.width=(rl._c[Math.max(0,Math.min(k,rl._c.length-1))]||0)+"px"};
 addEventListener("resize",()=>{railPos();fxFill(fk)});
 const FITS=["problema","servicios","metodologia","clientes","numeros"];
-const fitSecs=()=>{const on=innerWidth>=901&&innerHeight>=620;FITS.forEach(id=>{const s=document.getElementById(id),w=s&&s.querySelector(":scope>.wrap");if(!w)return;w.style.zoom="";w.style.maxWidth="";if(!on)return;const cs=getComputedStyle(s),av=innerHeight-40-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),h=w.offsetHeight;if(h>av){let z=av/h;w.style.maxWidth=(1180/z)+"px";w.style.zoom=z.toFixed(4);for(let n=0;n<4;n++){const h2=w.offsetHeight;if(h2<=av/z+.5)break;z=z*av/(h2*z);w.style.maxWidth=(1180/z)+"px";w.style.zoom=z.toFixed(4)}}});railPos();fxFill(fk)};
+const fitSecs=()=>{const on=innerWidth>=901&&innerHeight>=620;FITS.forEach(id=>{const s=document.getElementById(id),w=s&&s.querySelector(":scope>.wrap");if(!w)return;w.style.zoom="";w.style.maxWidth="";if(!on)return;const cs=getComputedStyle(s),av=innerHeight-40-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+  const set=z=>{w.style.maxWidth=z<1?(1180/z)+"px":"";w.style.zoom=z<1?z.toFixed(4):""},fits=z=>{set(z);return w.getBoundingClientRect().height<=av};
+  if(fits(1))return;let lo=.6,hi=1;for(let n=0;n<14;n++){const m=(lo+hi)/2;if(fits(m))lo=m;else hi=m}set(lo)});railPos();fxFill(fk)};
 const drawFlow=()=>{const f=FLOWS[fi],r=$("#fxrun");if(!r)return;clearInterval(ftm);
   r.innerHTML='<span class="fx-rail" aria-hidden="true"><span class="fx-fill"></span><span class="fx-zap"></span></span>'+f.s.map(n=>'<div class="fx-n"><span class="ic">'+nico(n[0])+'</span><small>'+n[1]+'</small></div>').join('');
   $("#fxd").textContent=f.d;$("#fxn").textContent=f.n;$$(".fx-sel button").forEach(b=>b.setAttribute("aria-selected",+b.dataset.f===fi));
