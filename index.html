@@ -891,10 +891,14 @@ const FQ=[
  ["Técnico","¿Mis datos están seguros?","Usamos cuentas a nombre de tu empresa, accesos con permisos mínimos y proveedores con cifrado. Tú eres el dueño de tus datos y de tus flujos."],
  ["Técnico","¿Qué pasa si algo falla?","Cada flujo tiene alertas. Si algo falla, nos enteramos primero y lo corregimos; con mensualidad de soporte, el monitoreo y los ajustes van incluidos."],
  ["Técnico","¿El chatbot puede pasarle la conversación a una persona?","Sí. Cuando la pregunta sale de sus reglas o el cliente lo pide, avisa a tu equipo con todo el contexto de la conversación."]];
-const CATS=["General","Costos","Tiempos","Técnico","Todas"];
+const CATS=["General","Costos","Tiempos","Técnico"];
 $("#fq").innerHTML=FQ.map(q=>'<details data-c="'+q[0]+'"><summary>'+q[1]+'</summary><p>'+q[2]+'</p></details>').join('');
-$("#chips").innerHTML=CATS.map((c,i)=>'<button type="button" aria-pressed="'+(c==="Todas")+'">'+c+'</button>').join('');
-const cb=$$("#chips button");cb.forEach(b=>b.onclick=()=>{cb.forEach(x=>x.setAttribute("aria-pressed",x===b));const c=b.textContent;$$("#fq details").forEach(d=>d.hidden=!(c==="Todas"||d.dataset.c===c))});
+$("#chips").innerHTML=CATS.map((c,i)=>'<button type="button" aria-pressed="'+(i===0)+'">'+c+'</button>').join('');
+const cb=$$("#chips button"),fqe=$("#fq");
+const showCat=c=>$$("#fq details").forEach(d=>{d.open=false;d.hidden=d.dataset.c!==c});
+const fqH=()=>{fqe.style.minHeight="";let m=0;const cur=$("#chips [aria-pressed=true]").textContent;CATS.forEach(c=>{showCat(c);m=Math.max(m,fqe.offsetHeight)});showCat(cur);fqe.style.minHeight=m+"px"};
+cb.forEach(b=>b.onclick=()=>{cb.forEach(x=>x.setAttribute("aria-pressed",x===b));showCat(b.textContent)});
+showCat(CATS[0]);fqH();addEventListener("resize",fqH);if(document.fonts)document.fonts.ready.then(fqH);
 
 /* copiar correo */
 $$("[data-copy]").forEach(b=>b.onclick=()=>{const t=b.dataset.copy,o=b.textContent;
