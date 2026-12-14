@@ -603,6 +603,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 
 <style>
 #faq{background:var(--bg2);border-top:1px solid var(--line)}
+#faq{padding-top:clamp(64px,9vh,104px);padding-bottom:calc(36px + clamp(64px,9vh,104px))}
 .fq-top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chips button{border:1px solid var(--line2);background:none;color:var(--mute);font:500 14px var(--b);height:40px;padding:0 15px;border-radius:999px;cursor:pointer}
@@ -618,7 +619,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .fq details[hidden]{display:none}
 @media(max-width:760px){.fq{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="faq" class="band fit">
+<section id="faq" class="band">
   <div class="wrap">
     <div class="fq-top rv">
       <div><div class="kick"><i></i>Preguntas frecuentes</div><h2>Lo que nos preguntan antes de empezar.</h2></div>
