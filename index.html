@@ -638,7 +638,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .foot nav{display:flex;gap:8px 22px;flex-wrap:wrap;font-size:13.5px}
 .foot nav span{margin-left:auto;color:var(--dim)}
 .pend{background:#3B2F10;color:#FFD98A;border:1px dashed #C9A24A;border-radius:5px;padding:0 5px;font-weight:600}
-.foot .ml{display:flex;align-items:center;gap:10px}
+.foot .ml{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.foot .ml .copy{white-space:nowrap}
 .copy{cursor:pointer;color:var(--ink);border:1px solid var(--line2);border-radius:999px;padding:7px 14px;background:none;font:500 14px var(--b)}
 .copy:hover{border-color:var(--accl)}
 </style>
@@ -655,7 +655,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 <footer class="foot">
   <div class="wrap">
     <div><svg class="logo" viewBox="0 0 950 80" role="img" aria-label="Automaticus"><path fill="currentColor" d="M14 19h48v12h-48zM191 19h48v12h-48zM369 19h48v12h-48zM476 19h48v12h-48zM559 19h48v12h-48zM641 19h24v12h-24zM712 19h48v12h-48zM902 19h48v12h-48zM890 31h12v12h-12zM902 43h36v12h-36zM2 31h12v36h-12zM50 31h12v36h-12zM97 19h12v48h-12zM145 19h12v48h-12zM203 31h12v36h-12zM464 31h12v36h-12zM512 31h12v36h-12zM571 31h12v36h-12zM700 31h12v36h-12zM795 19h12v48h-12zM843 19h12v48h-12zM938 55h12v12h-12zM14 67h48v12h-48zM109 67h36v12h-36zM215 67h24v12h-24zM369 31h12v48h-12zM393 31h12v48h-12zM417 31h12v48h-12zM476 67h48v12h-48zM583 67h24v12h-24zM653 31h12v48h-12zM712 67h48v12h-48zM807 67h36v12h-36zM890 67h48v12h-48z"/><path fill="#0CC0DF" d="M298 1h12v18h-12zM286 19h36v12h-36zM275 31h11v1h-11zM298 31h12v17h-12zM298 48h11v1h-11zM274 32h12v34h-12zM275 66h11v1h-11zM322 31h12v36h-12zM286 67h36v12h-36z"/></svg><div style="margin-top:10px">Automatización de Empresas con IA · Playa del Carmen, México</div></div>
-    <div class="ml"><span>Escríbenos</span><button class="copy" type="button" data-copy="dany@automaticus.mx">dany@automaticus.mx</button></div>
+    <div class="ml"><span>Agenda tu cita</span><a class="copy wa" href="#" data-msg="Hola Automaticus, quiero agendar una cita." style="text-decoration:none">WhatsApp 871 104 2558</a><button class="copy" type="button" data-copy="dany@automaticus.mx">dany@automaticus.mx</button></div>
   </div>
   <div class="wrap legal">
     <p class="simp"><b>Aviso de privacidad simplificado.</b> <b>Daniel Gerardo Sifuentes Tamez</b> (Automaticus), con domicilio en Pedro Calderón de la Barca #117, colonia Residencial El Fresno, C.P. 27018, Torreón, Coahuila, México, trata tus datos de identificación y contacto, y la información de tu negocio que nos compartas, para responder tus solicitudes, agendar tu diagnóstico y prestarte nuestros servicios. No tratamos datos sensibles. Con tu consentimiento, también los usaremos para enviarte información comercial y encuestas; si no lo deseas, escríbenos a <a href="mailto:dany@automaticus.mx">dany@automaticus.mx</a> o responde “BAJA” por WhatsApp. Consulta el aviso integral en <a href="aviso-de-privacidad.html">automaticus.mx/aviso-de-privacidad</a>.</p>
@@ -682,7 +682,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 </style>
 <script>
 {
-const WA="5219841234567"; /* PENDIENTE: número real de WhatsApp */
+const WA="528711042558";
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const mxn=new Intl.NumberFormat("es-MX",{style:"currency",currency:"MXN",maximumFractionDigits:0});
