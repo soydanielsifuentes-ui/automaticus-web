@@ -327,9 +327,10 @@ a{color:inherit}
 
 <style>
 #soluciones{background:var(--bg2);border-block:1px solid var(--line)}
-.sol{display:flex;flex-direction:column;gap:16px;margin-top:clamp(20px,3vh,32px)}
-.sol-sw{display:inline-flex;align-self:flex-start;gap:4px;padding:4px;border-radius:14px;background:#0A1316;border:1px solid var(--line)}
-.sol-sw button{display:flex;align-items:center;gap:9px;min-height:44px;padding:8px 18px;border:1px solid transparent;border-radius:10px;background:none;color:var(--mute);font:600 15.5px var(--h);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.sol{margin-top:clamp(18px,2.6vh,28px)}
+.sol-top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.sol-sw{display:flex;flex:none;gap:4px;padding:4px;border-radius:14px;background:#0A1316;border:1px solid var(--line)}
+.sol-sw button{display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;min-height:44px;padding:8px 16px;border:1px solid transparent;border-radius:10px;background:none;color:var(--mute);font:600 15px var(--h);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
 .sol-sw button em{font-style:normal;font:600 12px var(--b);color:var(--acc2);background:rgba(12,192,223,.14);padding:2px 8px;border-radius:999px}
 .sol-sw button:hover{color:var(--ink)}
 .sol-sw button[aria-selected=true]{background:#0E2A31;border-color:rgba(12,192,223,.55);color:var(--ink)}
@@ -342,32 +343,35 @@ a{color:inherit}
 .sol-l button[aria-selected=true] svg{stroke:var(--acc)}
 .sol-l button em{margin-left:auto;font-style:normal;font-size:11.5px;font-weight:600;color:#03191E;background:var(--acc);padding:2px 9px;border-radius:999px;white-space:nowrap}
 .sol-sw button:focus-visible,.sol-l button:focus-visible,.sol-go:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.sol-c{min-height:var(--solh,0);display:flex;flex-direction:column;background:var(--s1);border:1px solid var(--line2);border-radius:24px;overflow:hidden;animation:ld .45s ease}
-.sol-im{position:relative;height:clamp(190px,32vh,300px);background:#0D171B;border-bottom:1px solid var(--line);flex:none}
-.sol-im img,.sol-im svg{display:block;width:100%;height:100%;object-fit:cover}
-.sol-im::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(180deg,transparent,rgba(9,20,23,.55));pointer-events:none}
-.sol-tx{display:flex;flex-direction:column;gap:12px;padding:clamp(18px,2.4vw,28px);flex:1}
+.sol-c{position:relative;min-height:var(--solh,0);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.86fr);background:var(--s1);border:1px solid var(--line2);border-radius:24px;overflow:hidden;animation:ld .45s ease}
+.sol-im{position:absolute;inset:0 auto 0 0;width:64%;background:#0D171B}
+.sol-im img,.sol-im svg{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.sol-im::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,27,32,0) 52%,rgba(17,27,32,.75) 80%,#111B20 100%);pointer-events:none}
+.sol-tx{grid-column:2;position:relative;display:flex;flex-direction:column;gap:11px;padding:clamp(20px,2.4vw,28px) clamp(18px,2.2vw,26px) clamp(20px,2.4vw,28px) 6px}
 .sol-tx h3{font-size:clamp(23px,2.4vw,30px)}
-.sol-tx .d{color:var(--mute);font-size:16.5px;line-height:1.5}
-.sol-tx ul{list-style:none;margin:2px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 18px}
+.sol-tx .d{color:var(--mute);font-size:16px;line-height:1.5}
+.sol-tx ul{list-style:none;margin:2px 0 4px;padding:0;display:grid;gap:8px}
 .sol-tx li{display:flex;gap:11px;font-size:14.5px;line-height:1.4;color:#D3DFE2}
 .sol-tx li::before{content:"";width:7px;height:7px;background:var(--acc);flex:none;margin-top:6px}
 .sol-go{align-self:flex-start;margin-top:auto;display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:10px 20px;border-radius:999px;background:var(--acc);color:#03191E;font-weight:600;font-size:15px;text-decoration:none;transition:transform .25s,box-shadow .25s}
 .sol-go:hover{transform:translateY(-1px);box-shadow:0 8px 24px -8px rgba(12,192,223,.6)}
 .sol-go i{width:8px;height:8px;border-right:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(45deg)}
-@media(max-width:900px){.sol-sw{align-self:stretch}.sol-sw button{flex:1;justify-content:center;padding:8px 10px;font-size:14.5px}.sol-b{grid-template-columns:minmax(0,1fr)}.sol-l{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;scrollbar-width:none}.sol-l::-webkit-scrollbar{display:none}.sol-l button{flex:none;width:auto;scroll-snap-align:start;font-size:15px;min-height:46px}.sol-l button em{display:none}}
-@media(max-width:620px){.sol-tx ul{grid-template-columns:minmax(0,1fr)}.sol-im{height:200px}.sol-sw button{white-space:nowrap;font-size:13px;padding:8px 4px;min-width:0}.sol-sw button em{display:none}}
+@media(max-width:1240px){.sol-l button em{display:none}}
+@media(max-width:900px){.sol-top{flex-direction:column;align-items:stretch;gap:18px}.sol-sw button{flex:1;padding:8px 10px;font-size:14.5px}.sol-b{grid-template-columns:minmax(0,1fr)}.sol-c{grid-template-columns:minmax(0,1fr)}.sol-im{position:relative;inset:auto;width:100%;aspect-ratio:3/2}.sol-im::after{background:linear-gradient(180deg,rgba(17,27,32,0) 62%,#111B20 100%)}.sol-tx{grid-column:1;padding:4px 20px 22px}.sol-l{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;scrollbar-width:none}.sol-l::-webkit-scrollbar{display:none}.sol-l button{flex:none;width:auto;scroll-snap-align:start;font-size:15px;min-height:46px}.sol-l button em{display:none}}
+@media(max-width:620px){.sol-sw button{white-space:nowrap;font-size:13px;padding:8px 4px;min-width:0}.sol-sw button em{display:none}}
 @media(prefers-reduced-motion:reduce){.sol-c{animation:none}.sol-go{transition:none}}
 </style>
 <section id="soluciones" class="band fit">
   <div class="wrap">
-    <div class="rv">
-      <div class="kick"><i></i>Soluciones</div>
-      <h2>Lo que construimos.</h2>
-      <p class="lede">Automatizaciones listas por área de tu empresa, que adaptamos a tu operación, y productos digitales hechos a la medida.</p>
+    <div class="sol-top">
+      <div class="rv">
+        <div class="kick"><i></i>Soluciones</div>
+        <h2>Lo que construimos.</h2>
+        <p class="lede">Automatizaciones listas por área de tu empresa, que adaptamos a tu operación, y productos digitales hechos a la medida.</p>
+      </div>
+      <div class="sol-sw rv" role="tablist" aria-label="Tipo de solución" id="solsw"></div>
     </div>
     <div class="sol rv">
-      <div class="sol-sw" role="tablist" aria-label="Tipo de solución" id="solsw"></div>
       <div class="sol-b">
         <div class="sol-l" role="tablist" aria-label="Soluciones" id="soll"></div>
         <div id="solp" role="tabpanel"></div>
