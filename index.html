@@ -757,7 +757,7 @@ const SI={
  app:'<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 18.5h4"/>',
  crm:'<rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="9.5" y="4" width="5" height="11" rx="1.5"/><rect x="16" y="4" width="5" height="7" rx="1.5"/>',
  brd:'<path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 2-2 0-1.6-1.4-1.8-1.4-3.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-3.9-4-7-9-7z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>'};
-const IMG=(f,y)=>'<img src="img/soluciones/'+f+'.jpg" width="1280" height="853" alt="" decoding="async"'+(y?' style="'+(y==="fit"?'object-fit:contain;background:#252629':'object-position:50% '+y)+'"':'')+'>';
+const IMG=(f,y)=>'<img src="img/soluciones/'+f+'.jpg" width="1280" height="853" alt="" decoding="async"'+(y?' style="'+(y[0]==="x"?'object-position:'+y.slice(1)+'% 50%':'object-position:50% '+y)+'"':'')+'>';
 const SOL={
  a:{n:"Automatizaciones",l:[
   {k:"ven",n:"Ventas",i:IMG("ventas"),d:"Atiende a cada prospecto en segundos, a cualquier hora. Le responde precios y dudas, ve si es buen cliente y le agenda la cita en tu calendario.",b:["Responde por WhatsApp en segundos, 24/7","Da precios y resuelve dudas con tu información real","Ve si el prospecto es buen cliente","Agenda citas y visitas en tu calendario"]},
@@ -768,7 +768,7 @@ const SOL={
   {k:"tot",n:"Automatización 360",t:"El más completo",i:IMG("automatizacion-360","22%"),d:"Todas las áreas de tu negocio conectadas en un solo sistema: ventas, marketing, personal, finanzas y atención, sin copiar nada a mano.",b:["Todas tus áreas en un solo sistema","Cada dato se captura una sola vez","Un tablero con el estado real del negocio","Se arma por etapas, a tu ritmo"]}]},
  p:{n:"Productos digitales",l:[
   {k:"web",n:"Páginas web",i:IMG("paginas-web"),d:"Sitios rápidos y claros, pensados para convertir la visita en una conversación.",b:["Carga rápida y lectura cómoda en celular","Conectada al chatbot de WhatsApp","Medición desde el primer día","Contenido que tú puedes editar"]},
-  {k:"app",n:"Software y apps",i:IMG("software-apps"),d:"Cuando no existe la herramienta que necesitas, la construimos a la medida de tu proceso.",b:["Portales, tableros y sistemas internos","Apps para equipo en campo","Integración con lo que ya tienes","Entregado por etapas, con pruebas contigo"]},
+  {k:"app",n:"Software y apps",i:IMG("software-apps-2","x38"),d:"Cuando no existe la herramienta que necesitas, la construimos a la medida de tu proceso.",b:["Portales, tableros y sistemas internos","Apps para equipo en campo","Integración con lo que ya tienes","Entregado por etapas, con pruebas contigo"]},
   {k:"crm",n:"CRMs",i:IMG("crm"),d:"Un solo lugar para tus clientes y prospectos: en qué etapa va cada uno, quién lo atiende y qué sigue.",b:["Todos tus clientes y prospectos en un lugar","Etapas claras de cada venta","Responsable y siguiente paso de cada uno","Conectado a WhatsApp y a tu correo"]},
   {k:"brd",n:"Branding",i:IMG("branding"),d:"Nombre, logotipo, colores y voz de marca, para que tu negocio se vea profesional y se reconozca en todos lados.",b:["Nombre y logotipo","Paleta de colores y tipografías","Voz y tono de tu marca","Manual para usarla siempre igual"]}]}};
 const GR=["a","p"],solsw=$("#solsw"),soll=$("#soll"),solp=$("#solp");let sg="a",si=0;
