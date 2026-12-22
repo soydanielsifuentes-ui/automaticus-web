@@ -594,7 +594,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .end{position:relative;overflow:hidden;text-align:center;border-top:1px solid var(--line)}
 .end .aur b:nth-child(1){left:30%;top:10%}
 .end h2{font-size:clamp(34px,5vw,60px);max-width:16ch;margin:0 auto}
-.end .mk{width:46px;height:auto;margin:0 auto 26px;display:block;filter:drop-shadow(0 0 22px rgba(12,192,223,.6))}
+.end .mk{position:relative;width:60px;margin:0 auto 34px;display:block}.end .mk::before{content:"";position:absolute;left:50%;top:50%;width:260px;height:260px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(12,210,240,.38) 0%,rgba(12,192,223,.16) 38%,transparent 70%);pointer-events:none;animation:mkHalo 3.2s ease-in-out infinite}.end .mk svg{position:relative;display:block;width:100%;height:auto;filter:drop-shadow(0 0 3px #3EEBFF) drop-shadow(0 0 10px rgba(12,225,255,.95)) drop-shadow(0 0 26px rgba(12,200,235,.75));animation:mkGlow 3.2s ease-in-out infinite}@keyframes mkGlow{0%,100%{filter:drop-shadow(0 0 3px #3EEBFF) drop-shadow(0 0 10px rgba(12,225,255,.95)) drop-shadow(0 0 26px rgba(12,200,235,.75))}50%{filter:drop-shadow(0 0 4px #6FF2FF) drop-shadow(0 0 16px rgba(12,230,255,1)) drop-shadow(0 0 40px rgba(12,200,235,.9))}}@keyframes mkHalo{0%,100%{opacity:.8;transform:translate(-50%,-50%) scale(.94)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}}@media(prefers-reduced-motion:reduce){.end .mk::before,.end .mk svg{animation:none}}
 .end .mk svg{width:100%;height:auto;display:block}
 .end .lede{margin:18px auto 0}
 .foot{border-top:1px solid var(--line);padding-block:34px calc(34px + env(safe-area-inset-bottom,0px));color:var(--dim);font-size:14px}
@@ -613,8 +613,8 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 <section class="end band fit">
   <div class="aur" aria-hidden="true" id="endaur"><b></b><b></b></div>
   <div class="wrap" style="position:relative">
-    <div class="mk rv"><svg viewBox="274 1 60 78" aria-hidden="true"><path fill="#0CC0DF" d="M298 1h12v18h-12zM286 19h36v12h-36zM275 31h11v1h-11zM298 31h12v17h-12zM298 48h11v1h-11zM274 32h12v34h-12zM275 66h11v1h-11zM322 31h12v36h-12zM286 67h36v12h-36z"/></svg></div>
-    <h2 class="rv">Pon tu negocio en automático.</h2>
+    <div class="mk rv"><svg viewBox="0 0 60 72" aria-hidden="true" shape-rendering="crispEdges"><g fill="#CFFBFF"><rect x="24" y="0" width="12.4" height="12.4"/><rect x="12" y="12" width="12.4" height="12.4"/><rect x="24" y="12" width="12.4" height="12.4"/><rect x="36" y="12" width="12.4" height="12.4"/><rect x="0" y="24" width="12.4" height="12.4"/><rect x="24" y="24" width="12.4" height="12.4"/><rect x="48" y="24" width="12.4" height="12.4"/><rect x="0" y="36" width="12.4" height="12.4"/><rect x="48" y="36" width="12.4" height="12.4"/><rect x="0" y="48" width="12.4" height="12.4"/><rect x="48" y="48" width="12.4" height="12.4"/><rect x="12" y="60" width="12.4" height="12.4"/><rect x="24" y="60" width="12.4" height="12.4"/><rect x="36" y="60" width="12.4" height="12.4"/></g></svg></div>
+    <h2 class="rv">Automatiza tu negocio.</h2>
     <p class="lede rv">Agenda una cita de diagnóstico sin costo. Revisamos tu operación, encontramos dónde se va el tiempo y te presentamos el alcance y la inversión por escrito.</p>
     <div class="ctas rv"><a class="btn pri wa" href="#" data-msg="Hola Automaticus, quiero agendar un diagnóstico para mi negocio.">Agenda tu diagnóstico</a></div>
     <p class="note rv">Al escribirnos aceptas nuestro <a href="aviso-de-privacidad.html" style="color:var(--mute)">Aviso de privacidad</a>.</p>
