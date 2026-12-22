@@ -533,10 +533,10 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
     <div class="calc rv">
       <div class="cc">
         <h3>Tu operación hoy</h3>
-        <div class="f"><div class="l"><label for="pers">Empleados</label><output id="v-pers" for="pers">4</output></div><input type="range" id="pers" min="1" max="60" step="1" value="4"></div>
-        <div class="f"><div class="l"><label for="costo">Costo por hora</label><output id="v-costo" for="costo">$150</output></div><input type="range" id="costo" min="50" max="1200" step="10" value="150"></div>
-        <div class="f"><div class="l"><label for="horas">Horas por mes en tareas repetitivas (por persona)</label><output id="v-horas" for="horas">40 h</output></div><input type="range" id="horas" min="2" max="160" step="2" value="40"><small>Capturar, contestar lo mismo, recordar, agendar, facturar.</small></div>
-        <div class="f"><div class="l"><label for="auto">Porcentaje automatizable</label><output id="v-auto" for="auto">70%</output></div><input type="range" id="auto" min="30" max="90" step="5" value="70"><small>Supuesto del cálculo. Lo puedes ajustar.</small></div>
+        <div class="f"><div class="l"><label for="pers">Empleados</label><output id="v-pers" for="pers">3</output></div><input type="range" id="pers" min="1" max="60" step="1" value="3"></div>
+        <div class="f"><div class="l"><label for="costo">Costo por hora</label><output id="v-costo" for="costo">$320</output></div><input type="range" id="costo" min="50" max="1200" step="10" value="320"></div>
+        <div class="f"><div class="l"><label for="horas">Horas diarias en tareas repetitivas (por persona)</label><output id="v-horas" for="horas">2 h</output></div><input type="range" id="horas" min="0.5" max="8" step="0.5" value="2"><small>Capturar, contestar lo mismo, recordar, agendar, facturar.</small></div>
+        <div class="f"><div class="l"><label for="auto">Porcentaje automatizable</label><output id="v-auto" for="auto">30%</output></div><input type="range" id="auto" min="20" max="90" step="5" value="30"><small>Supuesto del cálculo. Lo puedes ajustar.</small></div>
         <div class="wk">
           <div class="wh">El mes de tu equipo en tareas repetitivas</div>
           <div class="wbar"><span class="a" id="w-a"></span><span class="m" id="w-m"></span></div>
@@ -556,7 +556,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
         <div class="pb" id="pb" aria-hidden="true"></div>
         <div class="pbx" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div>
         <a class="btn pri wa" id="calc-wa" href="#">Pide tu reporte completo por WhatsApp</a>
-        <p class="note">Supuestos: jornada de 160 h por persona al mes y un proyecto de referencia de $35,000 más $3,500 al mes. No es una cotización: esa se hace en una cita.</p>
+        <p class="note">Supuestos: 20 días hábiles y jornada de 160 h por persona al mes y un proyecto de referencia de $35,000 más $3,500 al mes. No es una cotización: esa se hace en una cita.</p>
       </div>
     </div>
   </div>
@@ -840,14 +840,14 @@ $("#pb").innerHTML=Array.from({length:12},()=>'<i></i>').join('');
 const bars=$$("#pb i");let last={};
 const calc=()=>{const v={};IDS.forEach(id=>{const e=$("#"+id);v[id]=+e.value;e.style.setProperty("--v",((e.value-e.min)/(e.max-e.min)*100)+"%")});
   $("#v-pers").textContent=v.pers;$("#v-horas").textContent=v.horas+" h";$("#v-costo").textContent=mxn.format(v.costo);$("#v-auto").textContent=v.auto+"%";
-  const wk=v.pers*v.horas,wa=wk*v.auto/100,hm=wa,val=hm*v.costo,net=val-MEN;
+  const wk=v.pers*v.horas*20,wa=wk*v.auto/100,hm=wa,val=hm*v.costo,net=val-MEN;
   $("#w-a").style.width=v.auto+"%";$("#w-m").style.width=(100-v.auto)+"%";$("#w-av").textContent=nf.format(wa)+" h";$("#w-mv").textContent=nf.format(wk-wa)+" h";
   $("#o-anual").textContent=mxn.format(val*12);$("#o-h").textContent=nf.format(hm)+" h";$("#o-v").textContent=mxn.format(val);
   const fte=hm/160;$("#o-p").textContent=(fte<10?fte.toFixed(1):nf.format(fte))+(fte>=.95&&fte<1.05?" persona":" personas");
   const pbm=net>0?INV/net:Infinity;$("#o-pb").textContent=isFinite(pbm)?(pbm<1?"Se paga en menos de 1 mes":"Se paga en "+Math.ceil(pbm)+(Math.ceil(pbm)===1?" mes":" meses")):"Con estos datos no se paga solo";
   const mxv=Math.max(net*12,INV*1.2);bars.forEach((b,i)=>{const c=net*(i+1);b.style.height=Math.max(4,Math.min(c/mxv,1)*100)+"%";b.classList.toggle("ok",c>=INV)});
   last={v,hm,val};
-  $("#calc-wa").href=wl("Hola Automaticus, usé la calculadora de su página: "+v.pers+" empleados, "+mxn.format(v.costo)+" por hora, "+v.horas+" h al mes cada uno en tareas repetitivas. Me da "+nf.format(hm)+" h liberadas al mes y "+mxn.format(val*12)+" al año. ¿Me mandan el reporte completo y agendamos una cita?");$("#calc-wa").target="_blank";$("#calc-wa").rel="noopener"};
+  $("#calc-wa").href=wl("Hola Automaticus, usé la calculadora de su página: "+v.pers+" empleados, "+mxn.format(v.costo)+" por hora, "+v.horas+" h al día cada uno en tareas repetitivas. Me da "+nf.format(hm)+" h liberadas al mes y "+mxn.format(val*12)+" al año. ¿Me mandan el reporte completo y agendamos una cita?");$("#calc-wa").target="_blank";$("#calc-wa").rel="noopener"};
 IDS.forEach(id=>$("#"+id).addEventListener("input",calc));calc();
 
 /* faq */
