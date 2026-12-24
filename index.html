@@ -718,27 +718,27 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 }
 /* Soluciones: medidas tomadas de Metodología */
 @media(min-width:901px){
+#soluciones .sol-top .lede{margin-bottom:26px}
 #soluciones .sol-r>#solsw{display:flex;justify-content:flex-end;padding-right:0}
-#soluciones .sol-r>#solsw button{flex:none;min-height:42px;padding:0 20px;font-size:15px}
+#soluciones .sol-r>#solsw button{flex:none;min-height:46px;padding:0 22px;font-size:17px}
 #soluciones .sol-r>#solp .sol-c{border-top-left-radius:24px;border-top-right-radius:0}
-#soluciones .sol-b{grid-template-columns:238px minmax(0,1fr);gap:18px}
-#soluciones .sol-l{margin-top:42px;gap:9px}
-#soluciones .sol-l button{font-size:15px;min-height:50px;padding:0 13px;gap:10px;white-space:nowrap}
+#soluciones .sol-b{grid-template-columns:256px minmax(0,1fr);gap:18px}
+#soluciones .sol-l{margin-top:46px;gap:10px}
+#soluciones .sol-l button{font-size:17px;min-height:54px;padding:0 13px;gap:10px;white-space:nowrap}
+#soluciones .sol-l button svg{width:21px;height:21px}
 #soluciones .sol-tx .d,#soluciones .sol-tx li{text-wrap:pretty}
-#soluciones #solp{min-height:var(--solm,0)}
-#soluciones .sol-l button svg{width:20px;height:20px}
-#soluciones .sol-tx,#soluciones .sol-c:not(.pd) .sol-tx{justify-content:flex-start;gap:0;padding:10px 14px 8px 22px}
-#soluciones .sol-tx .sol-tag{position:absolute;top:15px;right:12px;margin:0}
+#soluciones .sol-tx,#soluciones .sol-c:not(.pd) .sol-tx{justify-content:flex-start;gap:0;padding:10px 12px 8px 22px}
+#soluciones .sol-tx .sol-tag{position:absolute;top:16px;right:10px;margin:0;font-size:11.5px;padding:3px 9px}
 #soluciones .sol-tx h3{font-size:28px;line-height:1.15;margin:0 0 10px}
-#soluciones .sol-tx .d{font-size:15.5px;line-height:1.45;margin:0 0 14px}
+#soluciones .sol-tx .d{font-size:17px;line-height:1.4;margin:0 0 14px}
 #soluciones .sol-tx ul{gap:8px;margin:0 0 14px}
-#soluciones .sol-tx li{font-size:14.5px;line-height:1.38}
+#soluciones .sol-tx li{font-size:16px;line-height:1.34}
 #soluciones .sol-tx li::before{margin-top:7px}
-#soluciones .sol-go{font-size:15px;min-height:42px;margin-top:auto}
-#soluciones .sol-c.pd{grid-template-columns:minmax(0,64fr) minmax(0,36fr)}
-#soluciones .sol-c.pd .sol-im{aspect-ratio:3/2}
+#soluciones .sol-go{font-size:16px;min-height:44px;margin-top:auto}
+#soluciones .sol-c:not(.pd){grid-template-columns:minmax(0,47fr) minmax(0,53fr)}#soluciones .sol-c.pd{grid-template-columns:minmax(0,62fr) minmax(0,38fr)}
 #soluciones .sol-c.pd .sol-im img{object-fit:cover;-webkit-mask-image:none;mask-image:none}
 }
+@media(max-width:900px){#soluciones .sol-c,#soluciones .sol-c.pd{grid-template-rows:auto 1fr}}
 @media(max-width:600px){#problema,#soluciones,#metodologia,#clientes,#numeros,#faq,.end{border-radius:24px 24px 0 0;margin-top:-24px}}
 </style>
 <script>
@@ -864,10 +864,10 @@ const SOL={
   {k:"mej",n:"Mejora continua",i:MEJ,d:"Un sistema con IA que revisa tu operación, encuentra lo que falla y te dice qué mejorar.",b:["<b>Corrige de raíz</b> los errores que se repiten.", "<b>Escucha a tus clientes</b> y convierte sus quejas en mejoras.", "<b>Te ayuda a decidir con datos</b>, empezando por lo más importante.", "<b>Comprueba el avance</b> comparando el antes y el después.", "<b>Te alerta a tiempo</b>, antes de que un problema crezca."]},
   {k:"tot",n:"Automatización 360",t:"El más completo",i:IMG("automatizacion-360-2","x90"),d:"Ventas, marketing, personal, finanzas y atención, conectados en un solo sistema.",b:["<b>Te devuelve tu tiempo.</b> Tu negocio avanza sin que estés en todo.", "<b>Te da el control</b> de ventas, cobros y pendientes en un solo tablero.", "<b>Captura cada dato una sola vez</b> y lo usa en todas tus áreas.", "<b>Te permite crecer</b> con el mismo equipo, mejor organizado.", "<b>Se implementa a tu ritmo</b>, área por área.", "<b>Conecta también tu operación</b>: compras, inventario, entregas y mantenimiento."]}]},
  p:{n:"Productos digitales",l:[
-  {k:"web",n:"Páginas web",i:IMG("paginas-web"),d:"Una página rápida, clara y hecha para que te contacten.",b:["<b>Te trae más mensajes</b> directo a tu WhatsApp.", "<b>Genera confianza</b> desde el primer vistazo.", "<b>Se ve bien en el celular</b>, para que no pierdas visitas.", "<b>Te da datos de cada visita</b> para que conozcas a tu público."]},
-  {k:"app",n:"Software y apps",i:IMG("software-apps-2","x38"),d:"Software y apps hechos a la medida de tu forma de trabajar.",b:["<b>Agiliza tu trabajo</b>, sin pasos de más.", "<b>Reduce errores</b> y te avisa si algo falta.", "<b>Conecta lo que ya usas</b> en un solo lugar.", "<b>Se entrega como lo pediste.</b> Pruebas cada avance antes de la entrega."]},
-  {k:"crm",n:"CRM",i:IMG("crm"),d:"Todos tus clientes y prospectos en un solo lugar, con el siguiente paso siempre claro.",b:["<b>Te dice a quién contactar hoy</b> para que cierres más ventas.", "<b>Guarda el historial</b> de cada cliente siempre a la vista.", "<b>Protege tu cartera.</b> Tus contactos se quedan en tu empresa.", "<b>Muestra cómo avanza cada venta</b> para que anticipes tus ingresos."]},
-  {k:"brd",n:"Branding",i:IMG("branding"),d:"Nombre, logotipo, colores y voz para una marca que tus clientes reconocen y eligen.",b:["<b>Da confianza</b> con una imagen profesional.", "<b>Te distingue</b> de tu competencia con personalidad propia.", "<b>Luce igual de bien</b> en redes, página y local.", "<b>Se usa fácil</b>, con un manual claro y tus archivos listos."]}]}};
+  {k:"web",n:"Páginas web",i:IMG("paginas-web-alto"),d:"Una página rápida, clara y hecha para que te contacten.",b:["<b>Te trae más mensajes</b> directo a tu WhatsApp.", "<b>Genera confianza</b> desde el primer vistazo.", "<b>Se ve bien en el celular</b>, para que no pierdas visitas.", "<b>Te da datos de cada visita</b> para que conozcas a tu público."]},
+  {k:"app",n:"Software y apps",i:IMG("software-apps-2-alto"),d:"Software y apps hechos a la medida de tu forma de trabajar.",b:["<b>Agiliza tu trabajo</b>, sin pasos de más.", "<b>Reduce errores</b> y te avisa si algo falta.", "<b>Conecta lo que ya usas</b> en un solo lugar.", "<b>Se entrega como lo pediste.</b> Pruebas cada avance antes de la entrega."]},
+  {k:"crm",n:"CRM",i:IMG("crm-alto"),d:"Todos tus clientes y prospectos en un solo lugar, con el siguiente paso siempre claro.",b:["<b>Te dice a quién contactar hoy</b> para que cierres más ventas.", "<b>Guarda el historial</b> de cada cliente siempre a la vista.", "<b>Protege tu cartera.</b> Tus contactos se quedan en tu empresa.", "<b>Muestra cómo avanza cada venta</b> para que anticipes tus ingresos."]},
+  {k:"brd",n:"Branding",i:IMG("branding-alto"),d:"Nombre, logotipo, colores y voz para una marca que tus clientes reconocen y eligen.",b:["<b>Da confianza</b> con una imagen profesional.", "<b>Te distingue</b> de tu competencia con personalidad propia.", "<b>Luce igual de bien</b> en redes, página y local.", "<b>Se usa fácil</b>, con un manual claro y tus archivos listos."]}]}};
 const GR=["a","p"],solsw=$("#solsw"),soll=$("#soll"),solp=$("#solp");let sg="a",si=0;
 solsw.innerHTML=GR.map(g=>'<button type="button" role="tab" id="sg-'+g+'" aria-controls="soll">'+SOL[g].n+'<em>'+SOL[g].l.length+'</em></button>').join('');
 const sgb=$$("#solsw button");{const top=$("#soluciones .sol-top"),r=$("#soluciones .sol-r"),mq=matchMedia("(min-width:901px)"),mv=()=>{if(mq.matches)r.prepend(solsw);else top.appendChild(solsw)};mv();mq.addEventListener("change",mv)}
@@ -878,10 +878,10 @@ const SOLH={};const showG=(g,focus)=>{sg=g;if(SOLH[g])solp.style.setProperty("--
   const bs=$$("#soll button"),N=bs.length;bs.forEach((b,i)=>{b.onclick=()=>showI(i);b.onkeydown=e=>{const k=e.key;if(k==="ArrowDown"||k==="ArrowRight"){e.preventDefault();showI((i+1)%N,1)}else if(k==="ArrowUp"||k==="ArrowLeft"){e.preventDefault();showI((i+N-1)%N,1)}else if(k==="Home"){e.preventDefault();showI(0,1)}else if(k==="End"){e.preventDefault();showI(N-1,1)}}});
   showI(0,2);if(focus)sgb[GR.indexOf(g)].focus()};
 sgb.forEach((b,i)=>{b.onclick=()=>showG(GR[i]);b.onkeydown=e=>{if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key)){e.preventDefault();showG(GR[1-i],1)}}});
-const solMax=()=>{const g0=sg,i0=si;solp.style.removeProperty("--solh");solp.style.removeProperty("--solm");GR.forEach(g=>{let m=0;solp.style.removeProperty("--solh");SOLH[g]=0;showG(g);SOL[g].l.forEach((_,i)=>{showI(i,2);const c=solp.querySelector(".sol-c");if(c)m=Math.max(m,c.offsetHeight)});SOLH[g]=m});solp.style.setProperty("--solm",Math.max(...GR.map(g=>SOLH[g]))+"px");showG(g0);showI(i0,2)};
+const solMax=()=>{const g0=sg,i0=si;solp.style.removeProperty("--solh");GR.forEach(g=>{let m=0;solp.style.removeProperty("--solh");SOLH[g]=0;showG(g);SOL[g].l.forEach((_,i)=>{showI(i,2);const c=solp.querySelector(".sol-c");if(c)m=Math.max(m,c.offsetHeight)});SOLH[g]=m});{const M=Math.max(...GR.map(g=>SOLH[g]));GR.forEach(g=>SOLH[g]=M)}showG(g0);showI(i0,2)};
 showG("a");solMax();
 const FITS=["problema","soluciones","metodologia","clientes","numeros"];
-const fitSecs=()=>{const on=innerWidth>=901&&innerHeight>=620;FITS.forEach(id=>{const s=document.getElementById(id),w=s&&s.querySelector(":scope>.wrap");if(!w)return;w.style.zoom="";w.style.maxWidth="";w.querySelectorAll(".kick,h2,.lede").forEach(h=>{h.style.fontSize=h.style.marginTop=h.style.marginBottom="";const c=getComputedStyle(h);h.dataset.fs=parseFloat(c.fontSize);h.dataset.mt=parseFloat(c.marginTop);h.dataset.mb=parseFloat(c.marginBottom)});if(id==="soluciones")solMax();if(id==="metodologia"&&window.stgMax)stgMax();if(!on)return;const cs=getComputedStyle(s),av=innerHeight-40-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+const fitSecs=()=>{const on=innerWidth>=901&&innerHeight>=620;FITS.forEach(id=>{const s=document.getElementById(id),w=s&&s.querySelector(":scope>.wrap");if(!w)return;w.style.zoom="";w.style.maxWidth="";w.querySelectorAll(".kick,h2,.lede").forEach(h=>{h.style.fontSize=h.style.marginTop=h.style.marginBottom="";const c=getComputedStyle(h);h.dataset.fs=parseFloat(c.fontSize);h.dataset.mt=parseFloat(c.marginTop);h.dataset.mb=parseFloat(c.marginBottom)});if(id==="soluciones")solMax();if(id==="metodologia"&&window.stgMax)stgMax();if(!on)return;const cs=getComputedStyle(s),av=innerHeight-(id==="soluciones"?16:40)-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
   const set=z=>{w.style.maxWidth=z<1?(1180/z)+"px":"";w.style.zoom=z<1?z.toFixed(4):"";w.querySelectorAll(".kick,h2,.lede").forEach(h=>{const f=k=>z<1?(h.dataset[k]/z).toFixed(2)+"px":"";h.style.fontSize=f("fs");h.style.marginTop=f("mt");h.style.marginBottom=f("mb")})},fits=z=>{set(z);return w.getBoundingClientRect().height<=av};
   if(fits(1))return;let lo=.6,hi=1;for(let n=0;n<14;n++){const m=(lo+hi)/2;if(fits(m))lo=m;else hi=m}set(lo)})};
 
