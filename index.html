@@ -375,7 +375,7 @@ a{color:inherit}
     <div class="sol rv">
       <div class="sol-b">
         <div class="sol-l" role="tablist" aria-label="Soluciones" id="soll"></div>
-        <div id="solp" role="tabpanel"></div>
+        <div class="sol-r"><div id="solp" role="tabpanel"></div></div>
       </div>
     </div>
   </div>
@@ -704,8 +704,17 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 #problema .lede,#soluciones .sol-top .lede,#metodologia .lede,#clientes .lede,#numeros .lede,#faq .lede{font-size:15.5px;margin-top:10px}
 }
 @media(min-width:901px){
-#soluciones .sol-top .lede,#metodologia .lede,#clientes .lede,#numeros .lede,#faq h2{margin-bottom:52px}
+#soluciones .sol-top .lede,#metodologia .lede,#clientes .lede,#numeros .lede{margin-bottom:52px}#faq .fq-top{margin-bottom:36px}
 #soluciones .sol,#metodologia .tline,#clientes .cli,#numeros .calc,#faq .fq{margin-top:0}
+}
+@media(min-width:901px){
+#soluciones .sol-r{min-width:0}
+#soluciones .sol-r>#solsw{position:static;display:inline-flex;gap:4px;padding:0;margin:0;background:transparent!important;box-shadow:none!important;border-radius:0}
+#soluciones .sol-r>#solsw button{min-height:46px;padding:0 24px;border-radius:16px 16px 0 0!important;background:#0B1316!important;color:var(--mute);box-shadow:inset 0 -6px 8px -6px rgba(0,0,0,.7)!important}
+#soluciones .sol-r>#solsw button:hover{color:var(--ink)}
+#soluciones .sol-r>#solsw button[aria-selected=true]{background:var(--s1)!important;color:var(--acc2);box-shadow:-3px -3px 8px rgba(255,255,255,.04)!important}
+#soluciones .sol-r>#solp .sol-c{border-top-left-radius:0}
+#soluciones .sol-l{margin-top:46px}
 }
 @media(max-width:600px){#problema,#soluciones,#metodologia,#clientes,#numeros,#faq,.end{border-radius:24px 24px 0 0;margin-top:-24px}}
 </style>
@@ -838,7 +847,7 @@ const SOL={
   {k:"brd",n:"Branding",i:IMG("branding"),d:"Nombre, logotipo, colores y voz para una marca que tus clientes reconocen y eligen.",b:["<b>Da confianza</b> con una imagen profesional.", "<b>Te distingue</b> de tu competencia con personalidad propia.", "<b>Luce igual de bien</b> en redes, página y local.", "<b>Se usa fácil</b>, con un manual claro y tus archivos listos."]}]}};
 const GR=["a","p"],solsw=$("#solsw"),soll=$("#soll"),solp=$("#solp");let sg="a",si=0;
 solsw.innerHTML=GR.map(g=>'<button type="button" role="tab" id="sg-'+g+'" aria-controls="soll">'+SOL[g].n+'<em>'+SOL[g].l.length+'</em></button>').join('');
-const sgb=$$("#solsw button");
+const sgb=$$("#solsw button");{const top=$("#soluciones .sol-top"),r=$("#soluciones .sol-r"),mq=matchMedia("(min-width:901px)"),mv=()=>{if(mq.matches)r.prepend(solsw);else top.appendChild(solsw)};mv();mq.addEventListener("change",mv)}
 const card=it=>'<div class="sol-c'+(sg==="p"?' pd':'')+'"><div class="sol-im"'+(sg==="p"?' style="--pbg:'+({web:"#1F2123",app:"#202325",crm:"#25272A",brd:"#333436"}[it.k]||"#222325")+'"':'')+'>'+it.i+'</div><div class="sol-tx">'+(it.t?'<span class="sol-tag">'+it.t+'</span>':'')+'<h3>'+it.n+'</h3>'+'<p class="d">'+it.d+'</p><ul>'+it.b.map(x=>'<li><span>'+x+'</span></li>').join('')+'</ul><a class="sol-go" href="'+wl("Hola, me interesa la solución de "+it.n+" de Automaticus.")+'" target="_blank" rel="noopener">Quiero esta solución<i></i></a></div></div>';
 const showI=(i,focus)=>{si=i;const bs=$$("#soll button");bs.forEach((b,j)=>{b.setAttribute("aria-selected",i===j);b.tabIndex=i===j?0:-1});solp.setAttribute("aria-labelledby","si-"+sg+i);solp.innerHTML=card(SOL[sg].l[i]);if(focus)bs[i].focus();if(focus!==2&&soll.scrollWidth>soll.clientWidth+4){const L=bs[i].getBoundingClientRect().left-soll.getBoundingClientRect().left+soll.scrollLeft;soll.scrollTo({left:Math.max(0,L-12),behavior:RM?"auto":"smooth"})}};
 const showG=(g,focus)=>{sg=g;sgb.forEach(b=>{const on=b.id==="sg-"+g;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1});
