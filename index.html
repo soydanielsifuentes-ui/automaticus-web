@@ -738,6 +738,26 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 #soluciones .sol-c:not(.pd){grid-template-columns:minmax(0,47fr) minmax(0,53fr)}#soluciones .sol-c.pd{grid-template-columns:minmax(0,62fr) minmax(0,38fr)}
 #soluciones .sol-c.pd .sol-im img{object-fit:cover;-webkit-mask-image:none;mask-image:none}
 }
+/* Clientes actuales: casos a todo el ancho y a tamaño real */
+@media(min-width:901px){
+#clientes .lede{margin-bottom:30px}
+#clientes .cli,#clientes .goals{max-width:none}
+#clientes .clic{padding:20px 24px 0;column-gap:22px}
+#clientes .clic .cl-h h3{font-size:26px;margin-bottom:8px}
+#clientes .clic .tg{gap:6px}#clientes .clic .tg span{font-size:13.5px;padding:4px 10px}
+#clientes .clic .tx>p{font-size:16.5px;line-height:1.45;margin-top:14px;padding-top:14px}
+#clientes .clic .ctr{margin-top:12px}
+#clientes .clic .ctr span{font-size:14.5px}
+#clientes .clic .ctr b{font-size:14px;padding:4px 12px}
+#clientes .clic .shot{margin-top:14px;padding:9px 18px}
+#clientes .clic .shot svg{height:96px}
+#clientes .goals{margin-top:12px}
+#clientes .goal{padding:12px 18px}
+#clientes .goal b{font-size:28px}
+#clientes .goal span{font-size:15px;margin-top:6px}
+#clientes .goal em{font-size:13px;margin-top:3px}
+#clientes .wrap>.note{margin:10px 0 0!important;padding-left:0;max-width:none!important;text-align:left}
+}
 @media(max-width:900px){#soluciones .sol-c,#soluciones .sol-c.pd{grid-template-rows:auto 1fr}}
 @media(max-width:600px){#problema,#soluciones,#metodologia,#clientes,#numeros,#faq,.end{border-radius:24px 24px 0 0;margin-top:-24px}}
 </style>
@@ -881,7 +901,7 @@ sgb.forEach((b,i)=>{b.onclick=()=>showG(GR[i]);b.onkeydown=e=>{if(["ArrowLeft","
 const solMax=()=>{const g0=sg,i0=si;solp.style.removeProperty("--solh");GR.forEach(g=>{let m=0;solp.style.removeProperty("--solh");SOLH[g]=0;showG(g);SOL[g].l.forEach((_,i)=>{showI(i,2);const c=solp.querySelector(".sol-c");if(c)m=Math.max(m,c.offsetHeight)});SOLH[g]=m});{const M=Math.max(...GR.map(g=>SOLH[g]));GR.forEach(g=>SOLH[g]=M)}showG(g0);showI(i0,2)};
 showG("a");solMax();
 const FITS=["problema","soluciones","metodologia","clientes","numeros"];
-const fitSecs=()=>{const on=innerWidth>=901&&innerHeight>=620;FITS.forEach(id=>{const s=document.getElementById(id),w=s&&s.querySelector(":scope>.wrap");if(!w)return;w.style.zoom="";w.style.maxWidth="";w.querySelectorAll(".kick,h2,.lede").forEach(h=>{h.style.fontSize=h.style.marginTop=h.style.marginBottom="";const c=getComputedStyle(h);h.dataset.fs=parseFloat(c.fontSize);h.dataset.mt=parseFloat(c.marginTop);h.dataset.mb=parseFloat(c.marginBottom)});if(id==="soluciones")solMax();if(id==="metodologia"&&window.stgMax)stgMax();if(!on)return;const cs=getComputedStyle(s),av=innerHeight-(id==="soluciones"?16:40)-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+const fitSecs=()=>{const on=innerWidth>=901&&innerHeight>=620;FITS.forEach(id=>{const s=document.getElementById(id),w=s&&s.querySelector(":scope>.wrap");if(!w)return;w.style.zoom="";w.style.maxWidth="";w.querySelectorAll(".kick,h2,.lede").forEach(h=>{h.style.fontSize=h.style.marginTop=h.style.marginBottom="";const c=getComputedStyle(h);h.dataset.fs=parseFloat(c.fontSize);h.dataset.mt=parseFloat(c.marginTop);h.dataset.mb=parseFloat(c.marginBottom)});if(id==="soluciones")solMax();if(id==="metodologia"&&window.stgMax)stgMax();if(!on)return;const cs=getComputedStyle(s),av=innerHeight-(id==="soluciones"||id==="clientes"?16:40)-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
   const set=z=>{w.style.maxWidth=z<1?(1180/z)+"px":"";w.style.zoom=z<1?z.toFixed(4):"";w.querySelectorAll(".kick,h2,.lede").forEach(h=>{const f=k=>z<1?(h.dataset[k]/z).toFixed(2)+"px":"";h.style.fontSize=f("fs");h.style.marginTop=f("mt");h.style.marginBottom=f("mb")})},fits=z=>{set(z);return w.getBoundingClientRect().height<=av};
   if(fits(1))return;let lo=.6,hi=1;for(let n=0;n<14;n++){const m=(lo+hi)/2;if(fits(m))lo=m;else hi=m}set(lo)})};
 
