@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Automaticus</title>
-<meta name="claude:search" content="Sitio web de Automaticus, agencia de automatización de empresas con IA para PyMEs. Presenta soluciones: automatizaciones por área (ventas, marketing y contenido, gerente de equipos, contabilidad y finanzas, experiencia del cliente, mejora continua y automatización 360) y productos digitales (páginas web, software y apps, CRM y branding), una metodología en cinco fases, clientes actuales, una calculadora de ahorro de tiempo y preguntas frecuentes. Estética oscura de producto SaaS con acento cian y logotipo pixelado.">
+<meta name="claude:search" content="Sitio web de Automaticus, agencia de automatización de empresas con IA para PyMEs. Presenta soluciones: automatizaciones por área (ventas, marketing y contenido, gerente de equipos, contabilidad y finanzas, experiencia del cliente, mejora continua y automatización 360) y productos digitales (páginas web, software y apps, CRM y branding), una metodología en cuatro fases, clientes actuales, una calculadora de ahorro de tiempo y preguntas frecuentes. Estética oscura de producto SaaS con acento cian y logotipo pixelado.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20viewBox%3D%22259%20-5%2090%2090%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20aria-hidden%3D%22true%22%3E%3Cpath%20fill%3D%22%230CC0DF%22%20d%3D%22M298%201h12v18h-12zM286%2019h36v12h-36zM275%2031h11v1h-11zM298%2031h12v17h-12zM298%2048h11v1h-11zM274%2032h12v34h-12zM275%2066h11v1h-11zM322%2031h12v36h-12zM286%2067h36v12h-36z%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -410,7 +410,7 @@ a{color:inherit}
     <div class="rv">
       <div class="kick"><i></i>Metodología</div>
       <h2>Nuestra manera de trabajar</h2>
-      <p class="lede">Cinco fases. Antes de programar nada, entendemos el proceso que más tiempo le quita a tu equipo.</p>
+      <p class="lede">Cuatro fases. Antes de programar nada, entendemos el proceso que más tiempo le quita a tu equipo.</p>
     </div>
     <div class="rv" id="met">
       <ol class="tline" id="ph" role="tablist" aria-label="Fases de la metodología"><span class="tl-rail" aria-hidden="true"><span class="tl-fill" id="tlf"></span></span></ol>
@@ -670,6 +670,18 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 #soluciones .sol-go{margin-top:8px}
 #soluciones .sol-tag{align-self:flex-start;font:600 12px var(--b);color:#03191E;background:var(--acc);padding:3px 10px;border-radius:999px;margin-bottom:-2px}
 }
+@media(min-width:901px){
+#soluciones .sol-c.pd{grid-template-columns:minmax(0,62fr) minmax(0,38fr)}
+#soluciones .sol-c.pd .sol-im{background:var(--pbg,#222325)}
+#soluciones .sol-c.pd .sol-im img{object-fit:contain;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 7%,#000 93%,transparent 100%)}
+#soluciones .sol-c.pd .sol-im::after{display:none}
+}
+#metodologia .tline li button .n{background:linear-gradient(145deg,#C7D1D4,#AAB7BB);color:#4A5D63;transform:none;box-shadow:-5px -5px 12px rgba(255,255,255,.45),5px 5px 12px rgba(48,64,70,.38)}
+#metodologia .tline li button.done .n{background:linear-gradient(145deg,#C7D1D4,#AAB7BB);color:#06889E;box-shadow:-5px -5px 12px rgba(255,255,255,.45),5px 5px 12px rgba(48,64,70,.38),inset 0 0 0 2px #0CC0DF}
+#metodologia .tline li button[aria-selected=true] .n{background:linear-gradient(145deg,#A9B6BA,#C4CED1);color:#05788A;transform:scale(1.08);box-shadow:inset 4px 4px 9px rgba(48,64,70,.42),inset -4px -4px 9px rgba(255,255,255,.55),0 0 0 2px #0CC0DF,0 0 20px rgba(12,192,223,.5)}
+#metodologia .tline{grid-template-columns:repeat(4,minmax(0,1fr))}
+#metodologia .tl-rail{left:12.5%;right:12.5%}
+@media(max-width:900px){#metodologia .tl-rail{left:69px;right:auto;width:414px}}
 @media(max-width:600px){#problema,#soluciones,#metodologia,#clientes,#numeros,#faq,.end{border-radius:24px 24px 0 0;margin-top:-24px}}
 </style>
 <script>
@@ -772,17 +784,17 @@ let dt=null;const dio=new IntersectionObserver(es=>{const e=es[0];if(touched)ret
 
 /* soluciones */
 const SI={
- ven:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/>',
- mkt:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>',
- per:'<circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2A4.5 4.5 0 0 1 21 18.5"/>',
- fin:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+ ven:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+ mkt:'<path d="M3 10v4h4l8 4.5V5.5L7 10z"/><path d="M18.5 9a4 4 0 0 1 0 6"/><path d="M7 14l1.6 5h2.6L10 14"/>',
+ per:'<rect x="9" y="3" width="6" height="5" rx="1.2"/><rect x="3" y="16" width="6" height="5" rx="1.2"/><rect x="15" y="16" width="6" height="5" rx="1.2"/><path d="M12 8v4M6 16v-4h12v4"/>',
+ fin:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>',
  exp:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
  mej:'<path d="M20 11a8 8 0 0 0-14.6-4.5M4 13a8 8 0 0 0 14.6 4.5"/><path d="M5 3v4h4M19 21v-4h-4"/>',
- tot:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/><path d="M12 3.5v5M12 15.5v5M3.5 12h5M15.5 12h5"/>',
- web:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/>',
- app:'<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 18.5h4"/>',
- crm:'<rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="9.5" y="4" width="5" height="11" rx="1.5"/><rect x="16" y="4" width="5" height="7" rx="1.5"/>',
- brd:'<path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 2-2 0-1.6-1.4-1.8-1.4-3.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-3.9-4-7-9-7z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>'};
+ tot:'<circle cx="12" cy="12" r="2.6"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M6.5 6.5l3.6 3.6M17.5 6.5l-3.6 3.6M6.5 17.5l3.6-3.6M17.5 17.5l-3.6-3.6"/>',
+ web:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/>',
+ app:'<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',
+ crm:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16.2a3.4 3.4 0 0 1 6.4 0M14.5 10h4M14.5 13.5h3"/>',
+ brd:'<path d="M12 3l6.5 7.5L12 21 5.5 10.5z"/><path d="M12 3v7.5"/><circle cx="12" cy="12.6" r="1.6"/>'};
 const IMG=(f,y)=>'<img src="img/soluciones/'+f+'.jpg?v=20261222b" width="1280" height="853" alt="" decoding="async"'+(y?' style="'+(y[0]==="x"?'object-position:'+y.slice(1)+'% 50%':'object-position:50% '+y)+'"':'')+'>';
 const MEJ='<svg viewBox="0 0 1280 853" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mejora continua"><defs><radialGradient id="mjg" cx="70%" cy="30%" r="80%"><stop offset="0" stop-color="#0E5462"/><stop offset="1" stop-color="#041A1F"/></radialGradient></defs><rect width="1280" height="853" fill="url(#mjg)"/><g fill="none" stroke="#0CC0DF" stroke-width="10" stroke-linecap="round"><path d="M470 300a190 190 0 0 1 330 40" opacity=".9"/><path d="M810 553a190 190 0 0 1-330-40" opacity=".9"/></g><path d="M800 300l10 50-48-18z" fill="#0CC0DF"/><path d="M480 553l-10-50 48 18z" fill="#0CC0DF"/><g fill="#7FE3F2"><rect x="560" y="470" width="34" height="60" rx="8" opacity=".55"/><rect x="616" y="430" width="34" height="100" rx="8" opacity=".75"/><rect x="672" y="380" width="34" height="150" rx="8"/></g><path d="M548 420l60-40 50 22 70-62" fill="none" stroke="#ECF4F6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/></svg>';
 const SOL={
@@ -797,12 +809,12 @@ const SOL={
  p:{n:"Productos digitales",l:[
   {k:"web",n:"Páginas web",i:IMG("paginas-web"),d:"Una página rápida, clara y hecha para que te contacten.",b:["<b>Recibe más mensajes</b> directo en tu WhatsApp.", "<b>Gana confianza</b> desde el primer vistazo.", "<b>No pierdas visitas</b> con una página que se ve bien en el celular.", "<b>Conoce a tu público</b> con datos de cada visita."]},
   {k:"app",n:"Software y apps",i:IMG("software-apps-2","x38"),d:"Software y apps hechos a la medida de tu forma de trabajar.",b:["<b>Trabaja más rápido</b>, sin pasos de más.", "<b>Reduce errores</b> con un sistema que avisa si algo falta.", "<b>Conecta lo que ya usas</b> en un solo lugar.", "<b>Recibe lo que pediste.</b> Pruebas cada avance antes de la entrega."]},
-  {k:"crm",n:"CRM (Control de clientes)",i:IMG("crm"),d:"Todos tus clientes y prospectos en un solo lugar, con el siguiente paso siempre claro.",b:["<b>Cierra más ventas</b> sabiendo a quién contactar hoy.", "<b>Atiende mejor</b> con el historial de cada cliente a la vista.", "<b>Protege tu cartera.</b> Tus contactos se quedan en tu empresa.", "<b>Anticipa tus ingresos</b> viendo cómo avanza cada venta."]},
+  {k:"crm",n:"CRM",i:IMG("crm"),d:"Todos tus clientes y prospectos en un solo lugar, con el siguiente paso siempre claro.",b:["<b>Cierra más ventas</b> sabiendo a quién contactar hoy.", "<b>Atiende mejor</b> con el historial de cada cliente a la vista.", "<b>Protege tu cartera.</b> Tus contactos se quedan en tu empresa.", "<b>Anticipa tus ingresos</b> viendo cómo avanza cada venta."]},
   {k:"brd",n:"Branding",i:IMG("branding"),d:"Nombre, logotipo, colores y voz para una marca que tus clientes reconocen y eligen.",b:["<b>Da confianza</b> con una imagen profesional.", "<b>Distínguete</b> de tu competencia con personalidad propia.", "<b>Luce igual de bien</b> en redes, página y local.", "<b>Úsala fácil</b> con un manual claro y tus archivos listos."]}]}};
 const GR=["a","p"],solsw=$("#solsw"),soll=$("#soll"),solp=$("#solp");let sg="a",si=0;
 solsw.innerHTML=GR.map(g=>'<button type="button" role="tab" id="sg-'+g+'" aria-controls="soll">'+SOL[g].n+'<em>'+SOL[g].l.length+'</em></button>').join('');
 const sgb=$$("#solsw button");
-const card=it=>'<div class="sol-c"><div class="sol-im">'+it.i+'</div><div class="sol-tx">'+(it.t?'<span class="sol-tag">'+it.t+'</span>':'')+'<h3>'+it.n+'</h3>'+'<p class="d">'+it.d+'</p><ul>'+it.b.map(x=>'<li><span>'+x+'</span></li>').join('')+'</ul><a class="sol-go" href="'+wl("Hola, me interesa la solución de "+it.n+" de Automaticus.")+'" target="_blank" rel="noopener">Quiero esta solución<i></i></a></div></div>';
+const card=it=>'<div class="sol-c'+(sg==="p"?' pd':'')+'"><div class="sol-im"'+(sg==="p"?' style="--pbg:'+({web:"#1F2123",app:"#202325",crm:"#25272A",brd:"#333436"}[it.k]||"#222325")+'"':'')+'>'+it.i+'</div><div class="sol-tx">'+(it.t?'<span class="sol-tag">'+it.t+'</span>':'')+'<h3>'+it.n+'</h3>'+'<p class="d">'+it.d+'</p><ul>'+it.b.map(x=>'<li><span>'+x+'</span></li>').join('')+'</ul><a class="sol-go" href="'+wl("Hola, me interesa la solución de "+it.n+" de Automaticus.")+'" target="_blank" rel="noopener">Quiero esta solución<i></i></a></div></div>';
 const showI=(i,focus)=>{si=i;const bs=$$("#soll button");bs.forEach((b,j)=>{b.setAttribute("aria-selected",i===j);b.tabIndex=i===j?0:-1});solp.setAttribute("aria-labelledby","si-"+sg+i);solp.innerHTML=card(SOL[sg].l[i]);if(focus)bs[i].focus();if(focus!==2&&soll.scrollWidth>soll.clientWidth+4){const L=bs[i].getBoundingClientRect().left-soll.getBoundingClientRect().left+soll.scrollLeft;soll.scrollTo({left:Math.max(0,L-12),behavior:RM?"auto":"smooth"})}};
 const showG=(g,focus)=>{sg=g;sgb.forEach(b=>{const on=b.id==="sg-"+g;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1});
   soll.innerHTML=SOL[g].l.map((it,i)=>'<button type="button" role="tab" id="si-'+g+i+'" aria-controls="solp"><svg viewBox="0 0 24 24" aria-hidden="true">'+SI[it.k]+'</svg>'+it.n+(it.t?'<em>'+it.t+'</em>':'')+'</button>').join('');
@@ -844,19 +856,18 @@ const mtSV5='<path d="M80 50h370M80 90h370M80 130h370" stroke="#0E4A55"/><path d
  '<circle r="8" fill="#7FE3F2"><animateMotion path="'+mtP+'" keyPoints="0;1;1" keyTimes="0;.6;1" calcMode="linear" dur="6s" repeatCount="indefinite"/>'+mtAN('r','6;6;11;6;11;6','0;.6;.7;.8;.9;1')+'</circle>'+
  '<g opacity="0">'+mtAN('opacity','0;0;1;1;0','0;.62;.68;.92;1')+'<rect x="362" y="6" width="96" height="26" rx="13" fill="#0CC0DF"/><text x="410" y="23" fill="#03191E" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle">Mes a mes ↑</text></g>';
 const PH=[
- ["Descubrimiento","Una llamada para entender cómo opera tu negocio hoy, quién hace qué y con qué herramientas.","1 llamada",["Brief de tu negocio","Mapa de herramientas actuales"],mtSV1],
- ["Diagnóstico","Medimos dónde se va el tiempo en toda tu operación y priorizamos los procesos donde automatizar pega más fuerte.","",["Mapa de procesos","Horas por tarea","Prioridades"],mtSV2],
+ ["Diagnóstico","Una sesión para entender cómo opera tu negocio, medir dónde se va el tiempo y priorizar qué conviene automatizar.","1 sesión",["Mapa de procesos","Horas por tarea","Prioridades"],mtSV2],
  ["Anteproyecto","Alcance, funciones, tiempos y precio por escrito, antes de construir una sola línea.","Alcance y precio",["Documento de alcance","Cronograma","Inversión por escrito"],mtSV3],
  ["Implementación","Lo construimos por etapas, lo probamos contigo y lo ponemos a operar con tu equipo.","2 a 6 semanas",["Flujos funcionando","Capacitación del equipo","Manual de uso"],mtSV4],
  ["Operación","Monitoreamos, ajustamos y revisamos los números contigo cada mes. No te dejamos solo.","Cada mes",["Reporte mensual","Ajustes y mejoras","Soporte"],mtSV5]];
 const ph=$("#ph"),stg=$("#stg"),tlf=$("#tlf");
 ph.insertAdjacentHTML("beforeend",PH.map((p,i)=>'<li><button type="button" role="tab" aria-controls="stg"><span class="n">'+(i+1)+'</span><b>'+p[0]+'</b>'+(p[2]?'<small>'+p[2]+'</small>':'')+'</button></li>').join(''));
 const pb=$$("#ph button");let cur=0,timer=null,start=0,hold=false,k=0;const DUR=6000;
-const setFill=()=>{tlf.style.width=Math.min((cur+k)/4,1)*100+"%"};
+const setFill=()=>{tlf.style.width=Math.min((cur+k)/(PH.length-1),1)*100+"%"};
 const showP=i=>{cur=i;k=0;pb.forEach((b,j)=>{b.setAttribute("aria-selected",i===j);b.classList.toggle("done",j<i)});
   const p=PH[i];stg.innerHTML='<div class="ill anim"><svg viewBox="0 0 520 190" preserveAspectRatio="xMidYMid meet">'+p[4]+'</svg></div><div class="tx anim"><h3>'+p[0]+'</h3><p class="d">'+p[1]+'</p><div class="meta">'+(p[2]?'<span class="t">'+p[2]+'</span>':'')+p[3].map(x=>'<span>'+x+'</span>').join('')+'</div></div>';start=performance.now();setFill();if(ph.scrollWidth>ph.clientWidth+4)ph.scrollTo({left:Math.max(0,pb[i].parentNode.offsetLeft-24),behavior:RM?'auto':'smooth'})};
-const loop=t=>{if(!hold&&!RM){k=Math.min((t-start)/DUR,1);if(cur<4)setFill();if(k>=1)showP((cur+1)%PH.length)}else start=t-k*DUR;timer=requestAnimationFrame(loop)};
-pb.forEach((b,i)=>{b.onclick=()=>showP(i);b.onkeydown=e=>{if(e.key==="ArrowRight"){e.preventDefault();showP((i+1)%5);pb[(i+1)%5].focus()}if(e.key==="ArrowLeft"){e.preventDefault();showP((i+4)%5);pb[(i+4)%5].focus()}}});
+const loop=t=>{if(!hold&&!RM){k=Math.min((t-start)/DUR,1);if(cur<PH.length-1)setFill();if(k>=1)showP((cur+1)%PH.length)}else start=t-k*DUR;timer=requestAnimationFrame(loop)};
+pb.forEach((b,i)=>{b.onclick=()=>showP(i);b.onkeydown=e=>{if(e.key==="ArrowRight"){e.preventDefault();showP((i+1)%PH.length);pb[(i+1)%PH.length].focus()}if(e.key==="ArrowLeft"){e.preventDefault();showP((i+PH.length-1)%PH.length);pb[(i+PH.length-1)%PH.length].focus()}}});
 const met=$("#met");met.onmouseenter=()=>hold=true;met.onmouseleave=()=>hold=false;
 showP(0);
 const mio=new IntersectionObserver(es=>{if(es[0].isIntersecting){if(!timer){start=performance.now()-k*DUR;timer=requestAnimationFrame(loop)}}else{cancelAnimationFrame(timer);timer=null}},{threshold:.3});mio.observe(met);
