@@ -697,6 +697,9 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 }
 #metodologia::before{display:none}
 #faq::before{top:-140px;left:-120px;width:520px;height:520px;border-radius:50%;filter:blur(50px);background:radial-gradient(circle,rgba(255,255,255,.55),transparent 65%);animation:fqA 16s ease-in-out infinite alternate}
+.band .kick{font-size:17px;font-weight:600;letter-spacing:.01em}
+.band .kick i{width:9px;height:9px;box-shadow:11px 0 0 rgba(12,192,223,.45),22px 0 0 rgba(12,192,223,.18);margin-right:22px}
+@media(max-width:600px){.band .kick{font-size:15px}}
 @media(max-width:600px){#problema,#soluciones,#metodologia,#clientes,#numeros,#faq,.end{border-radius:24px 24px 0 0;margin-top:-24px}}
 </style>
 <script>
@@ -839,8 +842,8 @@ sgb.forEach((b,i)=>{b.onclick=()=>showG(GR[i]);b.onkeydown=e=>{if(["ArrowLeft","
 const solMax=()=>{const g0=sg,i0=si;solp.style.removeProperty("--solh");let m=0;GR.forEach(g=>{showG(g);SOL[g].l.forEach((_,i)=>{showI(i,2);const c=solp.querySelector(".sol-c");if(c)m=Math.max(m,c.offsetHeight)})});showG(g0);showI(i0,2);solp.style.setProperty("--solh",m+"px")};
 showG("a");solMax();
 const FITS=["problema","soluciones","metodologia","clientes","numeros"];
-const fitSecs=()=>{const on=innerWidth>=901&&innerHeight>=620;FITS.forEach(id=>{const s=document.getElementById(id),w=s&&s.querySelector(":scope>.wrap");if(!w)return;w.style.zoom="";w.style.maxWidth="";w.querySelectorAll("h2").forEach(h=>{h.style.fontSize="";h.dataset.fs=parseFloat(getComputedStyle(h).fontSize)});if(id==="soluciones")solMax();if(id==="metodologia"&&window.stgMax)stgMax();if(!on)return;const cs=getComputedStyle(s),av=innerHeight-40-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
-  const set=z=>{w.style.maxWidth=z<1?(1180/z)+"px":"";w.style.zoom=z<1?z.toFixed(4):"";w.querySelectorAll("h2").forEach(h=>{h.style.fontSize=z<1?(h.dataset.fs/z).toFixed(2)+"px":""})},fits=z=>{set(z);return w.getBoundingClientRect().height<=av};
+const fitSecs=()=>{const on=innerWidth>=901&&innerHeight>=620;FITS.forEach(id=>{const s=document.getElementById(id),w=s&&s.querySelector(":scope>.wrap");if(!w)return;w.style.zoom="";w.style.maxWidth="";w.querySelectorAll("h2,.kick").forEach(h=>{h.style.fontSize="";h.dataset.fs=parseFloat(getComputedStyle(h).fontSize)});if(id==="soluciones")solMax();if(id==="metodologia"&&window.stgMax)stgMax();if(!on)return;const cs=getComputedStyle(s),av=innerHeight-40-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+  const set=z=>{w.style.maxWidth=z<1?(1180/z)+"px":"";w.style.zoom=z<1?z.toFixed(4):"";w.querySelectorAll("h2,.kick").forEach(h=>{h.style.fontSize=z<1?(h.dataset.fs/z).toFixed(2)+"px":""})},fits=z=>{set(z);return w.getBoundingClientRect().height<=av};
   if(fits(1))return;let lo=.6,hi=1;for(let n=0;n<14;n++){const m=(lo+hi)/2;if(fits(m))lo=m;else hi=m}set(lo)})};
 
 /* metodología */
