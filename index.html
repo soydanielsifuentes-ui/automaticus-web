@@ -745,25 +745,25 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 }
 #faq .fq{align-content:start}
 @media(max-width:600px){#faq .chips{flex-wrap:nowrap;width:100%;gap:2px}#faq .chips button{flex:1 1 auto;padding:0 6px;min-height:44px;white-space:nowrap}}
-/* Clientes actuales: casos a todo el ancho y a tamaño real */
+/* Clientes actuales: casos a un ancho intermedio y a tamaño real */
 @media(min-width:901px){
 #clientes .lede{margin-bottom:30px}
-#clientes .cli,#clientes .goals{max-width:none}
-#clientes .clic{padding:20px 24px 0;column-gap:22px}
-#clientes .clic .cl-h h3{font-size:26px;margin-bottom:8px}
-#clientes .clic .tg{gap:6px}#clientes .clic .tg span{font-size:13.5px;padding:4px 10px}
-#clientes .clic .tx>p{font-size:16.5px;line-height:1.45;margin-top:14px;padding-top:14px}
+#clientes .cli,#clientes .goals{max-width:1014px;margin-left:auto;margin-right:auto}
+#clientes .clic{padding:20px 20px 0;column-gap:14px;grid-template-columns:114px minmax(0,1fr)}
+#clientes .clic .cl-h h3{font-size:24px;margin-bottom:8px}
+#clientes .clic .tg{gap:5px}#clientes .clic .tg span{font-size:12.3px;padding:4px 8px}
+#clientes .clic .tx>p{font-size:15.5px;line-height:1.45;margin-top:14px;padding-top:14px}
 #clientes .clic .ctr{margin-top:12px}
 #clientes .clic .ctr span{font-size:14.5px}
 #clientes .clic .ctr b{font-size:14px;padding:4px 12px}
-#clientes .clic .shot{margin-top:14px;padding:9px 18px}
+#clientes .clic .shot{margin:14px -20px 0;padding:9px 18px}
 #clientes .clic .shot svg{height:96px}
 #clientes .goals{margin-top:12px}
-#clientes .goal{padding:12px 18px}
+#clientes .goal{padding:12px 13px}
 #clientes .goal b{font-size:28px}
 #clientes .goal span{font-size:15px;margin-top:6px}
-#clientes .goal em{font-size:13px;margin-top:3px}
-#clientes .wrap>.note{margin:10px 0 0!important;padding-left:0;max-width:none!important;text-align:left}
+#clientes .goal em{font-size:12px;margin-top:3px}
+#clientes .wrap>.note{margin:10px auto 0!important;padding-left:0;max-width:1014px!important;text-align:left}
 }
 @media(max-width:900px){#soluciones .sol-c,#soluciones .sol-c.pd{grid-template-rows:auto 1fr}}
 @media(max-width:600px){#problema,#soluciones,#metodologia,#clientes,#numeros,#faq,.end{border-radius:24px 24px 0 0;margin-top:-24px}}
