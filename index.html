@@ -728,9 +728,9 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 #soluciones .sol-tx .d,#soluciones .sol-tx li{text-wrap:pretty}
 #soluciones .sol-tx,#soluciones .sol-c:not(.pd) .sol-tx{justify-content:flex-start;gap:0;padding:10px 12px 8px 22px}
 #soluciones .sol-tx .sol-tag{position:absolute;top:16px;right:10px;margin:0;font-size:11.5px;padding:3px 9px}
-#soluciones .sol-tx h3{font-size:28px;line-height:1.15;margin:0 0 10px}
-#soluciones .sol-tx .d{font-size:17px;line-height:1.4;margin:0 0 14px}
-#soluciones .sol-tx ul{gap:8px;margin:0 0 14px}
+#soluciones .sol-tx h3{font-size:28px;line-height:1.15;margin:0 0 20px}
+#soluciones .sol-tx .d{font-size:17px;line-height:1.4;margin:0 0 22px}
+#soluciones .sol-tx ul{gap:8px;margin:0 0 11px}
 #soluciones .sol-tx li{font-size:16px;line-height:1.34}
 #soluciones .sol-tx li::before{margin-top:7px}
 #soluciones .sol-go{font-size:16px;min-height:44px;margin-top:auto}
@@ -753,6 +753,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 #soluciones #solsw .knob{background:linear-gradient(145deg,#0B1417,#142025);box-shadow:inset 0 0 0 1px rgba(150,190,202,.13),inset 6px 6px 12px rgba(0,0,0,.8),inset -4px -4px 9px rgba(150,190,202,.13)}
 /* Metodología: diagramas con el gris azulado de Clientes actuales */
 #metodologia .stg .ill{background:#17212A;box-shadow:inset 4px 4px 10px rgba(0,0,0,.5),inset -2px -2px 6px rgba(190,210,220,.08),0 0 0 6px rgba(255,255,255,.12)}
+@media(max-width:900px){#soluciones .sol-tx h3{margin-bottom:8px}#soluciones .sol-tx .d{margin-bottom:12px}}
 /* Llegada a cada sección: mismo espacio visible arriba y abajo */
 @media(min-width:901px) and (min-height:620px){#problema,#soluciones,#metodologia,#clientes,#numeros{scroll-margin-top:-80px}}
 /* Calculadora: más ancha, a tamaño real (siempre menos ancha que Clientes) */
