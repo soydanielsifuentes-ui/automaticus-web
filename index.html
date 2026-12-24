@@ -745,6 +745,34 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 }
 #faq .fq{align-content:start}
 @media(max-width:600px){#faq .chips{flex-wrap:nowrap;width:100%;gap:2px}#faq .chips button{flex:1 1 auto;padding:0 6px;min-height:44px;white-space:nowrap}}
+/* Calculadora: más ancha, a tamaño real (siempre menos ancha que Clientes) */
+@media(min-width:901px){
+#numeros .lede{margin-bottom:30px}
+#numeros .calc{max-width:930px;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)}
+#numeros .cc{padding:18px 20px}
+#numeros .cc.out{display:flex;flex-direction:column}
+#numeros .cc h3{font-size:20px;margin-bottom:12px}
+#numeros .cc:not(.out) .f{padding-top:11px;padding-bottom:9px}
+#numeros .f .l{margin-bottom:1px}
+#numeros .f input[type=range]{display:block;height:26px}
+#numeros .f .l label{font-size:15.5px}
+#numeros .f output{font-size:18px}
+#numeros .wk{padding-top:10px;padding-bottom:10px;margin-top:0}
+#numeros .wk .wh{font-size:14.5px;margin-bottom:6px}
+#numeros .wlg{font-size:14px;margin-top:6px}
+#numeros .out .scr h3{font-size:13.5px;margin-bottom:6px}
+#numeros .out .big{font-size:50px}
+#numeros .out .bl{font-size:15.5px;margin-top:6px}
+#numeros .mx{grid-template-columns:minmax(0,1.6fr) minmax(0,1.28fr) minmax(0,1.46fr);gap:8px;margin:12px 0}
+#numeros .mx div{padding:10px 9px}
+#numeros .mx span{font-size:13px;white-space:nowrap}
+#numeros .mx b{font-size:18px;white-space:nowrap}
+#numeros .pb-h{font-size:14px;gap:0 8px;margin-bottom:8px}
+#numeros .pb{flex:1 1 52px;height:auto;min-height:52px}
+#numeros .pbx{font-size:12px}
+#numeros .out .btn{font-size:15.5px;margin-top:12px}
+#numeros .out .note{font-size:13px;line-height:1.4;margin-top:10px}
+}
 /* Clientes actuales: casos a un ancho intermedio y a tamaño real */
 @media(min-width:901px){
 #clientes .lede{margin-bottom:30px}
@@ -908,7 +936,7 @@ sgb.forEach((b,i)=>{b.onclick=()=>showG(GR[i]);b.onkeydown=e=>{if(["ArrowLeft","
 const solMax=()=>{const g0=sg,i0=si;solp.style.removeProperty("--solh");GR.forEach(g=>{let m=0;solp.style.removeProperty("--solh");SOLH[g]=0;showG(g);SOL[g].l.forEach((_,i)=>{showI(i,2);const c=solp.querySelector(".sol-c");if(c)m=Math.max(m,c.offsetHeight)});SOLH[g]=m});{const M=Math.max(...GR.map(g=>SOLH[g]));GR.forEach(g=>SOLH[g]=M)}showG(g0);showI(i0,2)};
 showG("a");solMax();
 const FITS=["problema","soluciones","metodologia","clientes","numeros"];
-const fitSecs=()=>{const on=innerWidth>=901&&innerHeight>=620;FITS.forEach(id=>{const s=document.getElementById(id),w=s&&s.querySelector(":scope>.wrap");if(!w)return;w.style.zoom="";w.style.maxWidth="";w.querySelectorAll(".kick,h2,.lede").forEach(h=>{h.style.fontSize=h.style.marginTop=h.style.marginBottom="";const c=getComputedStyle(h);h.dataset.fs=parseFloat(c.fontSize);h.dataset.mt=parseFloat(c.marginTop);h.dataset.mb=parseFloat(c.marginBottom)});if(id==="soluciones")solMax();if(id==="metodologia"&&window.stgMax)stgMax();if(!on)return;const cs=getComputedStyle(s),av=innerHeight-(id==="soluciones"||id==="clientes"?16:40)-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+const fitSecs=()=>{const on=innerWidth>=901&&innerHeight>=620;FITS.forEach(id=>{const s=document.getElementById(id),w=s&&s.querySelector(":scope>.wrap");if(!w)return;w.style.zoom="";w.style.maxWidth="";w.querySelectorAll(".kick,h2,.lede").forEach(h=>{h.style.fontSize=h.style.marginTop=h.style.marginBottom="";const c=getComputedStyle(h);h.dataset.fs=parseFloat(c.fontSize);h.dataset.mt=parseFloat(c.marginTop);h.dataset.mb=parseFloat(c.marginBottom)});if(id==="soluciones")solMax();if(id==="metodologia"&&window.stgMax)stgMax();if(!on)return;const cs=getComputedStyle(s),av=innerHeight-(id==="soluciones"||id==="clientes"||id==="numeros"?16:40)-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
   const set=z=>{w.style.maxWidth=z<1?(1180/z)+"px":"";w.style.zoom=z<1?z.toFixed(4):"";w.querySelectorAll(".kick,h2,.lede").forEach(h=>{const f=k=>z<1?(h.dataset[k]/z).toFixed(2)+"px":"";h.style.fontSize=f("fs");h.style.marginTop=f("mt");h.style.marginBottom=f("mb")})},fits=z=>{set(z);return w.getBoundingClientRect().height<=av};
   if(fits(1))return;let lo=.6,hi=1;for(let n=0;n<14;n++){const m=(lo+hi)/2;if(fits(m))lo=m;else hi=m}set(lo)})};
 
