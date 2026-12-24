@@ -744,6 +744,10 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 }
 #faq .fq{align-content:start}
 @media(max-width:600px){#faq .chips{flex-wrap:nowrap;width:100%;gap:2px}#faq .chips button{flex:1 1 auto;padding:0 6px;min-height:44px;white-space:nowrap}}
+/* Soluciones: botones de la lista con relieve neumórfico (levantados; el elegido, hundido) */
+#soluciones .sol-l button{border-radius:18px;background:linear-gradient(145deg,#25343B,#111B1F)!important;box-shadow:-5px -5px 12px rgba(150,190,202,.13),6px 6px 14px #000,inset 1px 1px 1px rgba(255,255,255,.12),inset -1px -1px 2px rgba(0,0,0,.45)!important;transition:box-shadow .3s,background .3s,color .25s}
+#soluciones .sol-l button:hover{background:linear-gradient(145deg,#2A3B43,#152126)!important}
+#soluciones .sol-l button[aria-selected=true]{background:linear-gradient(145deg,#0B1417,#142025)!important;box-shadow:inset 0 0 0 1px rgba(150,190,202,.13),inset 6px 6px 12px rgba(0,0,0,.8),inset -4px -4px 9px rgba(150,190,202,.13)!important}
 /* Llegada a cada sección: mismo espacio visible arriba y abajo */
 @media(min-width:901px) and (min-height:620px){#problema,#soluciones,#metodologia,#clientes,#numeros{scroll-margin-top:-80px}}
 /* Calculadora: más ancha, a tamaño real (siempre menos ancha que Clientes) */
@@ -928,7 +932,7 @@ const GR=["a","p"],solsw=$("#solsw"),soll=$("#soll"),solp=$("#solp");let sg="a",
 solsw.innerHTML='<span class="knob" aria-hidden="true"></span>'+GR.map(g=>'<button type="button" role="tab" id="sg-'+g+'" aria-controls="soll">'+SOL[g].n+'<em>'+SOL[g].l.length+'</em></button>').join('');
 const sgb=$$("#solsw button");{const top=$("#soluciones .sol-top"),r=$("#soluciones .sol-r"),mq=matchMedia("(min-width:901px)"),mv=()=>{if(mq.matches)r.prepend(solsw);else top.appendChild(solsw)};mv();mq.addEventListener("change",mv)}
 const card=it=>'<div class="sol-c'+(sg==="p"?' pd':'')+'"><div class="sol-im"'+(sg==="p"?' style="--pbg:'+({web:"#1F2123",app:"#202325",crm:"#25272A",brd:"#333436"}[it.k]||"#222325")+'"':'')+'>'+it.i+'</div><div class="sol-tx">'+(it.t?'<span class="sol-tag">'+it.t+'</span>':'')+'<h3>'+it.n+'</h3>'+'<p class="d">'+it.d+'</p><ul>'+it.b.map(x=>'<li><span>'+x+'</span></li>').join('')+'</ul><a class="sol-go" href="'+wl("Hola, me interesa la solución de "+it.n+" de Automaticus.")+'" target="_blank" rel="noopener">Quiero esta solución<i></i></a></div></div>';
-const showI=(i,focus)=>{si=i;const bs=$$("#soll button");bs.forEach((b,j)=>{b.setAttribute("aria-selected",i===j);b.tabIndex=i===j?0:-1});solp.setAttribute("aria-labelledby","si-"+sg+i);solp.innerHTML=card(SOL[sg].l[i]);if(focus)bs[i].focus();if(focus!==2&&soll.scrollWidth>soll.clientWidth+4){const L=bs[i].getBoundingClientRect().left-soll.getBoundingClientRect().left+soll.scrollLeft;soll.scrollTo({left:Math.max(0,L-12),behavior:RM?"auto":"smooth"})}};
+const showI=(i,focus)=>{si=i;const bs=$$("#soll button");bs.forEach((b,j)=>{b.setAttribute("aria-selected",i===j);b.tabIndex=i===j?0:-1});solp.setAttribute("aria-labelledby","si-"+sg+i);solp.innerHTML=card(SOL[sg].l[i]);if(focus===1)bs[i].focus();if(focus!==2&&soll.scrollWidth>soll.clientWidth+4){const L=bs[i].getBoundingClientRect().left-soll.getBoundingClientRect().left+soll.scrollLeft;soll.scrollTo({left:Math.max(0,L-12),behavior:RM?"auto":"smooth"})}};
 const swK=()=>{const b=sgb[GR.indexOf(sg)],k=solsw.firstChild;k.style.left=b.offsetLeft+"px";k.style.width=b.offsetWidth+"px"};new ResizeObserver(swK).observe(solsw);if(document.fonts)document.fonts.ready.then(swK);
 const SOLH={};const showG=(g,focus)=>{sg=g;if(SOLH[g])solp.style.setProperty("--solh",SOLH[g]+"px");sgb.forEach(b=>{const on=b.id==="sg-"+g;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1});swK();
   soll.innerHTML=SOL[g].l.map((it,i)=>'<button type="button" role="tab" id="si-'+g+i+'" aria-controls="solp"><svg viewBox="0 0 24 24" aria-hidden="true">'+SI[it.k]+'</svg>'+it.n+(it.t?'<em>'+it.t+'</em>':'')+'</button>').join('');
