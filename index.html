@@ -716,6 +716,29 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 #soluciones .sol-r>#solp .sol-c{border-top-left-radius:0}
 #soluciones .sol-l{margin-top:46px}
 }
+/* Soluciones: medidas tomadas de Metodología */
+@media(min-width:901px){
+#soluciones .sol-r>#solsw{display:flex;justify-content:flex-end;padding-right:0}
+#soluciones .sol-r>#solsw button{flex:none;min-height:42px;padding:0 20px;font-size:15px}
+#soluciones .sol-r>#solp .sol-c{border-top-left-radius:24px;border-top-right-radius:0}
+#soluciones .sol-b{grid-template-columns:238px minmax(0,1fr);gap:18px}
+#soluciones .sol-l{margin-top:42px;gap:9px}
+#soluciones .sol-l button{font-size:15px;min-height:50px;padding:0 13px;gap:10px;white-space:nowrap}
+#soluciones .sol-tx .d,#soluciones .sol-tx li{text-wrap:pretty}
+#soluciones #solp{min-height:var(--solm,0)}
+#soluciones .sol-l button svg{width:20px;height:20px}
+#soluciones .sol-tx,#soluciones .sol-c:not(.pd) .sol-tx{justify-content:flex-start;gap:0;padding:10px 14px 8px 22px}
+#soluciones .sol-tx .sol-tag{position:absolute;top:15px;right:12px;margin:0}
+#soluciones .sol-tx h3{font-size:28px;line-height:1.15;margin:0 0 10px}
+#soluciones .sol-tx .d{font-size:15.5px;line-height:1.45;margin:0 0 14px}
+#soluciones .sol-tx ul{gap:8px;margin:0 0 14px}
+#soluciones .sol-tx li{font-size:14.5px;line-height:1.38}
+#soluciones .sol-tx li::before{margin-top:7px}
+#soluciones .sol-go{font-size:15px;min-height:42px;margin-top:auto}
+#soluciones .sol-c.pd{grid-template-columns:minmax(0,64fr) minmax(0,36fr)}
+#soluciones .sol-c.pd .sol-im{aspect-ratio:3/2}
+#soluciones .sol-c.pd .sol-im img{object-fit:cover;-webkit-mask-image:none;mask-image:none}
+}
 @media(max-width:600px){#problema,#soluciones,#metodologia,#clientes,#numeros,#faq,.end{border-radius:24px 24px 0 0;margin-top:-24px}}
 </style>
 <script>
@@ -850,12 +873,12 @@ solsw.innerHTML=GR.map(g=>'<button type="button" role="tab" id="sg-'+g+'" aria-c
 const sgb=$$("#solsw button");{const top=$("#soluciones .sol-top"),r=$("#soluciones .sol-r"),mq=matchMedia("(min-width:901px)"),mv=()=>{if(mq.matches)r.prepend(solsw);else top.appendChild(solsw)};mv();mq.addEventListener("change",mv)}
 const card=it=>'<div class="sol-c'+(sg==="p"?' pd':'')+'"><div class="sol-im"'+(sg==="p"?' style="--pbg:'+({web:"#1F2123",app:"#202325",crm:"#25272A",brd:"#333436"}[it.k]||"#222325")+'"':'')+'>'+it.i+'</div><div class="sol-tx">'+(it.t?'<span class="sol-tag">'+it.t+'</span>':'')+'<h3>'+it.n+'</h3>'+'<p class="d">'+it.d+'</p><ul>'+it.b.map(x=>'<li><span>'+x+'</span></li>').join('')+'</ul><a class="sol-go" href="'+wl("Hola, me interesa la solución de "+it.n+" de Automaticus.")+'" target="_blank" rel="noopener">Quiero esta solución<i></i></a></div></div>';
 const showI=(i,focus)=>{si=i;const bs=$$("#soll button");bs.forEach((b,j)=>{b.setAttribute("aria-selected",i===j);b.tabIndex=i===j?0:-1});solp.setAttribute("aria-labelledby","si-"+sg+i);solp.innerHTML=card(SOL[sg].l[i]);if(focus)bs[i].focus();if(focus!==2&&soll.scrollWidth>soll.clientWidth+4){const L=bs[i].getBoundingClientRect().left-soll.getBoundingClientRect().left+soll.scrollLeft;soll.scrollTo({left:Math.max(0,L-12),behavior:RM?"auto":"smooth"})}};
-const showG=(g,focus)=>{sg=g;sgb.forEach(b=>{const on=b.id==="sg-"+g;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1});
+const SOLH={};const showG=(g,focus)=>{sg=g;if(SOLH[g])solp.style.setProperty("--solh",SOLH[g]+"px");sgb.forEach(b=>{const on=b.id==="sg-"+g;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1});
   soll.innerHTML=SOL[g].l.map((it,i)=>'<button type="button" role="tab" id="si-'+g+i+'" aria-controls="solp"><svg viewBox="0 0 24 24" aria-hidden="true">'+SI[it.k]+'</svg>'+it.n+(it.t?'<em>'+it.t+'</em>':'')+'</button>').join('');
   const bs=$$("#soll button"),N=bs.length;bs.forEach((b,i)=>{b.onclick=()=>showI(i);b.onkeydown=e=>{const k=e.key;if(k==="ArrowDown"||k==="ArrowRight"){e.preventDefault();showI((i+1)%N,1)}else if(k==="ArrowUp"||k==="ArrowLeft"){e.preventDefault();showI((i+N-1)%N,1)}else if(k==="Home"){e.preventDefault();showI(0,1)}else if(k==="End"){e.preventDefault();showI(N-1,1)}}});
   showI(0,2);if(focus)sgb[GR.indexOf(g)].focus()};
 sgb.forEach((b,i)=>{b.onclick=()=>showG(GR[i]);b.onkeydown=e=>{if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key)){e.preventDefault();showG(GR[1-i],1)}}});
-const solMax=()=>{const g0=sg,i0=si;solp.style.removeProperty("--solh");let m=0;GR.forEach(g=>{showG(g);SOL[g].l.forEach((_,i)=>{showI(i,2);const c=solp.querySelector(".sol-c");if(c)m=Math.max(m,c.offsetHeight)})});showG(g0);showI(i0,2);solp.style.setProperty("--solh",m+"px")};
+const solMax=()=>{const g0=sg,i0=si;solp.style.removeProperty("--solh");solp.style.removeProperty("--solm");GR.forEach(g=>{let m=0;solp.style.removeProperty("--solh");SOLH[g]=0;showG(g);SOL[g].l.forEach((_,i)=>{showI(i,2);const c=solp.querySelector(".sol-c");if(c)m=Math.max(m,c.offsetHeight)});SOLH[g]=m});solp.style.setProperty("--solm",Math.max(...GR.map(g=>SOLH[g]))+"px");showG(g0);showI(i0,2)};
 showG("a");solMax();
 const FITS=["problema","soluciones","metodologia","clientes","numeros"];
 const fitSecs=()=>{const on=innerWidth>=901&&innerHeight>=620;FITS.forEach(id=>{const s=document.getElementById(id),w=s&&s.querySelector(":scope>.wrap");if(!w)return;w.style.zoom="";w.style.maxWidth="";w.querySelectorAll(".kick,h2,.lede").forEach(h=>{h.style.fontSize=h.style.marginTop=h.style.marginBottom="";const c=getComputedStyle(h);h.dataset.fs=parseFloat(c.fontSize);h.dataset.mt=parseFloat(c.marginTop);h.dataset.mb=parseFloat(c.marginBottom)});if(id==="soluciones")solMax();if(id==="metodologia"&&window.stgMax)stgMax();if(!on)return;const cs=getComputedStyle(s),av=innerHeight-40-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
