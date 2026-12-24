@@ -673,7 +673,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 @media(min-width:901px){
 #soluciones .sol-c.pd{grid-template-columns:minmax(0,62fr) minmax(0,38fr)}
 #soluciones .sol-c.pd .sol-im{background:var(--pbg,#222325)}
-#soluciones .sol-c.pd .sol-im img{object-fit:contain;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 7%,#000 93%,transparent 100%)}
+#soluciones .sol-c.pd .sol-im img{object-fit:cover;object-position:50% 50%}
 #soluciones .sol-c.pd .sol-im::after{display:none}
 }
 #metodologia .tline li button .n{background:linear-gradient(145deg,#C7D1D4,#AAB7BB);color:#4A5D63;transform:none;box-shadow:-5px -5px 12px rgba(255,255,255,.45),5px 5px 12px rgba(48,64,70,.38)}
@@ -709,12 +709,33 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 }
 @media(min-width:901px){
 #soluciones .sol-r{min-width:0}
-#soluciones .sol-r>#solsw{position:static;display:inline-flex;gap:4px;padding:0;margin:0;background:transparent!important;box-shadow:none!important;border-radius:0}
+#soluciones .sol-r>#solsw{position:static;display:flex;justify-content:flex-end;gap:4px;padding:0;margin:0;background:transparent!important;box-shadow:none!important;border-radius:0}
 #soluciones .sol-r>#solsw button{min-height:46px;padding:0 24px;border-radius:16px 16px 0 0!important;background:#0B1316!important;color:var(--mute);box-shadow:inset 0 -6px 8px -6px rgba(0,0,0,.7)!important}
 #soluciones .sol-r>#solsw button:hover{color:var(--ink)}
 #soluciones .sol-r>#solsw button[aria-selected=true]{background:var(--s1)!important;color:var(--acc2);box-shadow:-3px -3px 8px rgba(255,255,255,.04)!important}
-#soluciones .sol-r>#solp .sol-c{border-top-left-radius:0}
+#soluciones .sol-r>#solp .sol-c{border-top-right-radius:0}
 #soluciones .sol-l{margin-top:46px}
+}
+@media(min-width:901px){
+#soluciones .sol-tx,#soluciones .sol-c:not(.pd) .sol-tx{justify-content:flex-start;gap:0;padding:24px 22px 22px 26px}
+#soluciones .sol-tx .sol-tag{align-self:flex-start;margin-bottom:12px}
+#soluciones .sol-tx h3{margin:0 0 10px}
+#soluciones .sol-tx .d{margin:0 0 18px}
+#soluciones .sol-tx ul{gap:10px;margin:0 0 20px}
+#soluciones .sol-go{margin-top:auto}
+}
+@media(min-width:901px){
+#clientes .clic .tx>p{font-size:17.5px;line-height:1.5}
+#clientes .clic .tg span{font-size:15px}
+#clientes .clic .ctr span{font-size:15px}
+#clientes .clic .ctr b{font-size:15px}
+#clientes .clic .shot svg{height:64px!important}#clientes .clic .shot{padding:10px 18px}
+}
+@media(min-width:901px){
+#soluciones .sol-l button{font-size:calc(17px*var(--zc,1))!important;min-height:calc(54px*var(--zc,1))!important}
+#soluciones .sol-l{gap:calc(8px*var(--zc,1))}
+#soluciones .sol-r>#solsw button{font-size:calc(16.5px*var(--zc,1))!important;min-height:calc(46px*var(--zc,1))}
+#soluciones .sol-l{margin-top:calc(46px*var(--zc,1))}
 }
 @media(max-width:600px){#problema,#soluciones,#metodologia,#clientes,#numeros,#faq,.end{border-radius:24px 24px 0 0;margin-top:-24px}}
 </style>
@@ -858,8 +879,8 @@ sgb.forEach((b,i)=>{b.onclick=()=>showG(GR[i]);b.onkeydown=e=>{if(["ArrowLeft","
 const solMax=()=>{const g0=sg,i0=si;solp.style.removeProperty("--solh");let m=0;GR.forEach(g=>{showG(g);SOL[g].l.forEach((_,i)=>{showI(i,2);const c=solp.querySelector(".sol-c");if(c)m=Math.max(m,c.offsetHeight)})});showG(g0);showI(i0,2);solp.style.setProperty("--solh",m+"px")};
 showG("a");solMax();
 const FITS=["problema","soluciones","metodologia","clientes","numeros"];
-const fitSecs=()=>{const on=innerWidth>=901&&innerHeight>=620;FITS.forEach(id=>{const s=document.getElementById(id),w=s&&s.querySelector(":scope>.wrap");if(!w)return;w.style.zoom="";w.style.maxWidth="";w.querySelectorAll(".kick,h2,.lede").forEach(h=>{h.style.fontSize=h.style.marginTop=h.style.marginBottom="";const c=getComputedStyle(h);h.dataset.fs=parseFloat(c.fontSize);h.dataset.mt=parseFloat(c.marginTop);h.dataset.mb=parseFloat(c.marginBottom)});if(id==="soluciones")solMax();if(id==="metodologia"&&window.stgMax)stgMax();if(!on)return;const cs=getComputedStyle(s),av=innerHeight-40-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
-  const set=z=>{w.style.maxWidth=z<1?(1180/z)+"px":"";w.style.zoom=z<1?z.toFixed(4):"";w.querySelectorAll(".kick,h2,.lede").forEach(h=>{const f=k=>z<1?(h.dataset[k]/z).toFixed(2)+"px":"";h.style.fontSize=f("fs");h.style.marginTop=f("mt");h.style.marginBottom=f("mb")})},fits=z=>{set(z);return w.getBoundingClientRect().height<=av};
+const fitSecs=()=>{const on=innerWidth>=901&&innerHeight>=620;FITS.forEach(id=>{const s=document.getElementById(id),w=s&&s.querySelector(":scope>.wrap");if(!w)return;w.style.zoom="";w.style.maxWidth="";w.querySelectorAll(".kick,h2,.lede").forEach(h=>{h.style.fontSize=h.style.marginTop=h.style.marginBottom=h.style.minHeight="";const c=getComputedStyle(h);h.dataset.fs=parseFloat(c.fontSize);h.dataset.mt=parseFloat(c.marginTop);h.dataset.mb=parseFloat(c.marginBottom);h.dataset.mh=parseFloat(c.minHeight)||""});if(id==="soluciones")solMax();if(id==="metodologia"&&window.stgMax)stgMax();if(!on)return;const cs=getComputedStyle(s),av=innerHeight-40-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+  const set=z=>{w.style.maxWidth=z<1?(1180/z)+"px":"";w.style.setProperty("--zc",z<1?(1/z).toFixed(4):1);w.style.zoom=z<1?z.toFixed(4):"";w.querySelectorAll(".kick,h2,.lede").forEach(h=>{const f=k=>z<1?(h.dataset[k]/z).toFixed(2)+"px":"";h.style.fontSize=f("fs");h.style.marginTop=f("mt");h.style.marginBottom=f("mb");if(h.dataset.mh)h.style.minHeight=f("mh")})},fits=z=>{set(z);return w.getBoundingClientRect().height<=av};
   if(fits(1))return;let lo=.6,hi=1;for(let n=0;n<14;n++){const m=(lo+hi)/2;if(fits(m))lo=m;else hi=m}set(lo)})};
 
 /* metodología */
