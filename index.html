@@ -744,6 +744,8 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 }
 #faq .fq{align-content:start}
 @media(max-width:600px){#faq .chips{flex-wrap:nowrap;width:100%;gap:2px}#faq .chips button{flex:1 1 auto;padding:0 6px;min-height:44px;white-space:nowrap}}
+/* Llegada a cada sección: mismo espacio visible arriba y abajo */
+@media(min-width:901px) and (min-height:620px){#problema,#soluciones,#metodologia,#clientes,#numeros{scroll-margin-top:-80px}}
 /* Calculadora: más ancha, a tamaño real (siempre menos ancha que Clientes) */
 @media(min-width:901px){
 #numeros .lede{margin-bottom:30px}
