@@ -712,11 +712,9 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 }
 /* Soluciones: selector deslizante, igual al de Modo manual / Automatizado */
 #soluciones #solsw{position:relative;display:flex;gap:0;padding:4px!important}
-#soluciones #solsw .knob{position:absolute;top:4px;bottom:4px;left:4px;border-radius:999px;background:var(--acc);transition:left .45s cubic-bezier(.3,.8,.2,1),width .45s}
+#soluciones #solsw .knob{position:absolute;top:4px;bottom:4px;left:4px;border-radius:999px;background:linear-gradient(145deg,#22333A,#131F24);box-shadow:-2px -2px 6px rgba(255,255,255,.05),3px 3px 8px rgba(0,0,0,.6),inset 0 0 0 1px rgba(127,227,242,.16);transition:left .45s cubic-bezier(.3,.8,.2,1),width .45s}
 #soluciones #solsw button{position:relative;z-index:1;font-family:var(--b);transition:color .3s}
-#soluciones #solsw button[aria-selected=true]{background:transparent!important;box-shadow:none!important;color:#03191E}
-#soluciones #solsw button em{transition:background .3s,color .3s}
-#soluciones #solsw button[aria-selected=true] em{background:rgba(3,25,30,.16);color:#03191E}
+#soluciones #solsw button[aria-selected=true]{background:transparent!important;box-shadow:none!important;color:var(--acc2)}
 @media(prefers-reduced-motion:reduce){#soluciones #solsw .knob{transition:none}}
 /* Soluciones: medidas tomadas de Metodología */
 @media(min-width:901px){
