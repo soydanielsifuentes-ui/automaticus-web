@@ -709,21 +709,22 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 }
 @media(min-width:901px){
 #soluciones .sol-r{min-width:0}
-#soluciones .sol-r>#solsw{position:static;display:inline-flex;gap:4px;padding:0;margin:0;background:transparent!important;box-shadow:none!important;border-radius:0}
-#soluciones .sol-r>#solsw button{min-height:46px;padding:0 24px;border-radius:16px 16px 0 0!important;background:#0B1316!important;color:var(--mute);box-shadow:inset 0 -6px 8px -6px rgba(0,0,0,.7)!important}
-#soluciones .sol-r>#solsw button:hover{color:var(--ink)}
-#soluciones .sol-r>#solsw button[aria-selected=true]{background:var(--s1)!important;color:var(--acc2);box-shadow:-3px -3px 8px rgba(255,255,255,.04)!important}
-#soluciones .sol-r>#solp .sol-c{border-top-left-radius:0}
-#soluciones .sol-l{margin-top:46px}
 }
+/* Soluciones: selector deslizante, igual al de Modo manual / Automatizado */
+#soluciones #solsw{position:relative;display:flex;gap:0;padding:4px!important}
+#soluciones #solsw .knob{position:absolute;top:4px;bottom:4px;left:4px;border-radius:999px;background:var(--acc);transition:left .45s cubic-bezier(.3,.8,.2,1),width .45s}
+#soluciones #solsw button{position:relative;z-index:1;font-family:var(--b);transition:color .3s}
+#soluciones #solsw button[aria-selected=true]{background:transparent!important;box-shadow:none!important;color:#03191E}
+#soluciones #solsw button em{transition:background .3s,color .3s}
+#soluciones #solsw button[aria-selected=true] em{background:rgba(3,25,30,.16);color:#03191E}
+@media(prefers-reduced-motion:reduce){#soluciones #solsw .knob{transition:none}}
 /* Soluciones: medidas tomadas de Metodología */
 @media(min-width:901px){
 #soluciones .sol-top .lede{margin-bottom:26px}
-#soluciones .sol-r>#solsw{display:flex;justify-content:flex-end;padding-right:0}
-#soluciones .sol-r>#solsw button{flex:none;min-height:46px;padding:0 22px;font-size:17px}
-#soluciones .sol-r>#solp .sol-c{border-top-left-radius:24px;border-top-right-radius:0}
+#soluciones .sol-r>#solsw{width:max-content;margin:0 0 14px auto}
+#soluciones .sol-r>#solsw button{flex:none;min-height:40px;padding:0 20px;font-size:16px}
 #soluciones .sol-b{grid-template-columns:256px minmax(0,1fr);gap:18px}
-#soluciones .sol-l{margin-top:46px;gap:10px}
+#soluciones .sol-l{margin-top:62px;gap:10px}
 #soluciones .sol-l button{font-size:17px;min-height:54px;padding:0 13px;gap:10px;white-space:nowrap}
 #soluciones .sol-l button svg{width:21px;height:21px}
 #soluciones .sol-tx .d,#soluciones .sol-tx li{text-wrap:pretty}
@@ -924,11 +925,12 @@ const SOL={
   {k:"crm",n:"CRM",i:IMG("crm-alto"),d:"Todos tus clientes y prospectos en un solo lugar, con el siguiente paso siempre claro.",b:["<b>Te dice a quién contactar hoy</b> para que cierres más ventas.", "<b>Guarda el historial</b> de cada cliente siempre a la vista.", "<b>Protege tu cartera.</b> Tus contactos se quedan en tu empresa.", "<b>Muestra cómo avanza cada venta</b> para que anticipes tus ingresos."]},
   {k:"brd",n:"Branding",i:IMG("branding-alto"),d:"Nombre, logotipo, colores y voz para una marca que tus clientes reconocen y eligen.",b:["<b>Da confianza</b> con una imagen profesional.", "<b>Te distingue</b> de tu competencia con personalidad propia.", "<b>Luce igual de bien</b> en redes, página y local.", "<b>Se usa fácil</b>, con un manual claro y tus archivos listos."]}]}};
 const GR=["a","p"],solsw=$("#solsw"),soll=$("#soll"),solp=$("#solp");let sg="a",si=0;
-solsw.innerHTML=GR.map(g=>'<button type="button" role="tab" id="sg-'+g+'" aria-controls="soll">'+SOL[g].n+'<em>'+SOL[g].l.length+'</em></button>').join('');
+solsw.innerHTML='<span class="knob" aria-hidden="true"></span>'+GR.map(g=>'<button type="button" role="tab" id="sg-'+g+'" aria-controls="soll">'+SOL[g].n+'<em>'+SOL[g].l.length+'</em></button>').join('');
 const sgb=$$("#solsw button");{const top=$("#soluciones .sol-top"),r=$("#soluciones .sol-r"),mq=matchMedia("(min-width:901px)"),mv=()=>{if(mq.matches)r.prepend(solsw);else top.appendChild(solsw)};mv();mq.addEventListener("change",mv)}
 const card=it=>'<div class="sol-c'+(sg==="p"?' pd':'')+'"><div class="sol-im"'+(sg==="p"?' style="--pbg:'+({web:"#1F2123",app:"#202325",crm:"#25272A",brd:"#333436"}[it.k]||"#222325")+'"':'')+'>'+it.i+'</div><div class="sol-tx">'+(it.t?'<span class="sol-tag">'+it.t+'</span>':'')+'<h3>'+it.n+'</h3>'+'<p class="d">'+it.d+'</p><ul>'+it.b.map(x=>'<li><span>'+x+'</span></li>').join('')+'</ul><a class="sol-go" href="'+wl("Hola, me interesa la solución de "+it.n+" de Automaticus.")+'" target="_blank" rel="noopener">Quiero esta solución<i></i></a></div></div>';
 const showI=(i,focus)=>{si=i;const bs=$$("#soll button");bs.forEach((b,j)=>{b.setAttribute("aria-selected",i===j);b.tabIndex=i===j?0:-1});solp.setAttribute("aria-labelledby","si-"+sg+i);solp.innerHTML=card(SOL[sg].l[i]);if(focus)bs[i].focus();if(focus!==2&&soll.scrollWidth>soll.clientWidth+4){const L=bs[i].getBoundingClientRect().left-soll.getBoundingClientRect().left+soll.scrollLeft;soll.scrollTo({left:Math.max(0,L-12),behavior:RM?"auto":"smooth"})}};
-const SOLH={};const showG=(g,focus)=>{sg=g;if(SOLH[g])solp.style.setProperty("--solh",SOLH[g]+"px");sgb.forEach(b=>{const on=b.id==="sg-"+g;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1});
+const swK=()=>{const b=sgb[GR.indexOf(sg)],k=solsw.firstChild;k.style.left=b.offsetLeft+"px";k.style.width=b.offsetWidth+"px"};new ResizeObserver(swK).observe(solsw);if(document.fonts)document.fonts.ready.then(swK);
+const SOLH={};const showG=(g,focus)=>{sg=g;if(SOLH[g])solp.style.setProperty("--solh",SOLH[g]+"px");sgb.forEach(b=>{const on=b.id==="sg-"+g;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1});swK();
   soll.innerHTML=SOL[g].l.map((it,i)=>'<button type="button" role="tab" id="si-'+g+i+'" aria-controls="solp"><svg viewBox="0 0 24 24" aria-hidden="true">'+SI[it.k]+'</svg>'+it.n+(it.t?'<em>'+it.t+'</em>':'')+'</button>').join('');
   const bs=$$("#soll button"),N=bs.length;bs.forEach((b,i)=>{b.onclick=()=>showI(i);b.onkeydown=e=>{const k=e.key;if(k==="ArrowDown"||k==="ArrowRight"){e.preventDefault();showI((i+1)%N,1)}else if(k==="ArrowUp"||k==="ArrowLeft"){e.preventDefault();showI((i+N-1)%N,1)}else if(k==="Home"){e.preventDefault();showI(0,1)}else if(k==="End"){e.preventDefault();showI(N-1,1)}}});
   showI(0,2);if(focus)sgb[GR.indexOf(g)].focus()};
