@@ -749,11 +749,14 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .foto{position:relative;z-index:0;width:100%;aspect-ratio:2000/1125;margin-top:-1vw;}
 .foto img{position:absolute;inset:0;width:100%;height:100%;display:block;filter:brightness(.9) contrast(1.04);-webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.25) 9%,#000 26%,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.25) 9%,#000 26%,#000 80%,transparent 100%)}
 .foto .mon{position:absolute;left:0;top:0;width:2000px;height:1125px;transform-origin:0 0;transform:scale(var(--k,.735));pointer-events:none}
-.foto .con{position:absolute;left:0;top:0;width:960px;height:450px;transform-origin:0 0;transform:matrix3d(1.2946216,0.10706733,0,0.0002245109,0.028660679,1.105954,0,9.9202369e-06,0,0,1,0,76.5,307.7,0,1);border-radius:5px;display:flex;flex-direction:column}
+.foto .con{position:absolute;left:0;top:0;width:1180px;height:540px;transform-origin:0 0;transform:matrix3d(1.0532515,0.087105625,0,0.00018265294,0.023883899,0.92162837,0,8.2668641e-06,0,0,1,0,76.5,307.7,0,1);border-radius:5px;display:flex;flex-direction:column}
 .foto .con::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.07) 0,rgba(255,255,255,.02) 26%,transparent 42%),linear-gradient(270deg,rgba(255,190,120,.07),transparent 22%)}
 .foto .ap-c{flex:1;min-height:0}
 .foto .demo{position:absolute;left:0;right:0;bottom:2px;margin:0}
-/* acomodo del panel dentro del monitor: menos detalle y letra más grande */
+/* el panel conserva su acomodo de computadora en cualquier pantalla */
+.foto .dp{grid-template-columns:repeat(5,minmax(0,1fr))}.foto .dt:nth-child(n){display:block}.foto .ch{grid-column:span 5}.foto .gg{grid-column:span 3}.foto .fd{grid-column:span 4}.foto .fn{grid-column:span 5}.foto .rvg{grid-column:span 7}.foto .ap-h .lg b,.foto .ap-h h4 span,.foto .ap-r .clk{display:inline}.foto .ap-h .lg{padding-right:14px}.foto .feed{height:150px}
+/* celular: versión sencilla */
+@media(max-width:700px){
 .foto .ap-h{height:48px;flex:none}.foto .ap-h h4{font-size:15px}.foto .ap-h .lg b,.foto .ap-h h4 span,.foto .ap-r .clk{display:inline}.foto .ap-h .lg{padding-right:14px}
 .foto .ap-c{padding:10px 12px 12px;grid-template-rows:auto minmax(0,1fr) minmax(0,1fr)}
 .foto .dp{grid-template-columns:repeat(5,minmax(0,1fr))}.foto .dt:nth-child(n){display:block}
@@ -762,14 +765,13 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .foto .ch svg{height:74px}.foto .ring{width:70px;height:70px}.foto .gg .gl{display:none}.foto .gg .ggw{justify-content:center}.foto .ring{width:94px;height:94px}
 .foto .feed{height:94px}.foto .feed time{display:none}.foto .feed li{font-size:12.5px}
 .foto .fnl{gap:6px;margin-top:8px}.foto .fnl .tr{height:18px}.foto .rvc,.foto .rvc svg{height:50px}.foto .rvt{margin-top:2px}
-@media(max-width:700px){
 .hero{padding-bottom:76px}.foto{margin-top:18px}
-.foto .con{width:480px;height:225px;transform:matrix3d(1.2946216,0.10706733,0,0.0002245109,0.028660679,1.105954,0,9.9202369e-06,0,0,1,0,76.5,307.7,0,1) scale(2)}
+.foto .con{width:480px;height:219.7px;transform:matrix3d(1.0532515,0.087105625,0,0.00018265294,0.023883899,0.92162837,0,8.2668641e-06,0,0,1,0,76.5,307.7,0,1) scale(2.45833)}
 .foto .ap-h{height:36px;padding:0 10px}.foto .ap-h .lg{border:0;padding:0}.foto .ap-h .lg b,.foto .ap-h h4 span,.foto .ap-r .clk{display:none}.foto .ap-h h4{font-size:18px}
 .foto .ap-c{padding:7px 9px 9px;gap:7px;grid-template-rows:auto minmax(0,1fr)}
 .foto .dp{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.foto .dt:nth-child(n+4),.foto .dt small,.foto .fd,.foto .fn,.foto .rvg,.foto .lgd,.foto .ax,.foto .ring small{display:none}
 .foto .dt{padding:6px 10px}.foto .dt b{font-size:27px}
-.foto .pn{padding:7px 10px}.foto .pn h6{font-size:15px}.foto .ch{grid-column:span 8}.foto .gg{grid-column:span 4}.foto .ch svg{height:62px;margin-top:4px}.foto .gg h6{display:none}.foto .ggw{margin:0}.foto .ring{width:84px;height:84px}.foto .ring span{font-size:24px}
+.foto .pn{padding:7px 10px}.foto .pn h6{font-size:15px}.foto .ch{grid-column:span 8}.foto .gg{grid-column:span 4}.foto .ch svg{height:58px;margin-top:4px}.foto .gg h6{display:none}.foto .ggw{margin:0}.foto .ring{width:84px;height:84px}.foto .ring span{font-size:24px}
 .foto .demo{font-size:10.5px;bottom:-22px}
 }
 /* Llegada a cada sección: mismo espacio visible arriba y abajo */
