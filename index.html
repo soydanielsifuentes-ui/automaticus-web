@@ -211,18 +211,10 @@ a{color:inherit}
       <a class="btn pri" href="#numeros">Calculadora de ahorro</a>
       <a class="btn sec" href="#soluciones">Lo que construimos</a>
     </div>
-    <div class="stage ld" style="animation-delay:.38s">
-      <div class="scene" aria-label="Ejemplo de un centro de control que administra toda la empresa">
-        <div class="side l" aria-hidden="true"><h6>Bandeja de mensajes</h6>
-          <div class="cv on"><span class="av">AR</span><div>Ana Ruiz<small>WhatsApp · Cotización</small></div></div>
-          <div class="cv"><span class="av">HB</span><div>Hotel Bahía<small>Correo · Pedido #1052</small></div></div>
-          <div class="cv"><span class="av">CM</span><div>Carlos M.<small>Instagram · Entrega</small></div></div>
-          <div class="cv"><span class="av">LT</span><div>Lucía Torres<small>WhatsApp · Factura</small></div></div>
-        </div>
-        <div class="side r" aria-hidden="true"><h6>Pedido #1048 · Clínica Sol</h6>
-          <ul class="tl"><li class="ok">Cotización aceptada<small>09:12 · automática</small></li><li class="ok">Anticipo conciliado<small>09:20</small></li><li class="ok">En producción<small>10:05 · taller avisado</small></li><li class="nx">Entrega programada<small>Hoy · 17:00</small></li><li>Factura y encuesta<small>al entregar</small></li></ul>
-        </div>
-        <div class="frame"><div class="con">
+  </div>
+  <div class="foto ld" id="foto" style="animation-delay:.38s">
+    <img src="img/portada/oficina-amanecer.jpg" width="2000" height="1125" alt="Un hombre toma café y mira el amanecer mientras el sistema de su empresa trabaja en la pantalla" fetchpriority="high">
+    <div class="mon" role="img" aria-label="Ejemplo de un centro de control que administra toda la empresa"><div class="con">
           <div class="ap-h"><span class="lg"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8M10 20v-5h4v5"/></svg></i><b>TU NEGOCIO</b></span><h4>Panel de Control <span>· toda la empresa</span></h4><div class="ap-r"><span class="clk" id="clk">10:24:08 a. m.</span><span class="live">ACTIVO</span></div></div>
           <div class="ap-c">
             <div class="dp"><div class="dt" id="d-at" style="--c:#0CC0DF"><h6><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Atención</h6><b id="v-at">128</b><small>mensajes · 97% automáticos</small></div><div class="dt" id="d-ve" style="--c:#3DDC97"><h6><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6"/></svg>Ventas</h6><b id="v-ve">18</b><small>cotizaciones · 6 aceptadas</small></div><div class="dt" id="d-pr" style="--c:#FFB547"><h6><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>Producción</h6><b id="v-pr">9</b><small>pedidos en proceso</small></div><div class="dt" id="d-en" style="--c:#6EA8FF"><h6><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>Entregas</h6><b id="v-en">23</b><small>hoy · 96% a tiempo</small></div><div class="dt" id="d-fa" style="--c:#E6FBFF"><h6><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Facturación</h6><b id="v-fa">$48,320</b><small>facturado · 100% timbrado</small></div></div>
@@ -233,9 +225,7 @@ a{color:inherit}
             <div class="pn rvg"><h6>Ingresos del mes contra la meta<span class="lgd"><span><i style="background:#3DDC97"></i>Real</span><span><i style="background:#6EA8FF"></i>Proyección</span><span><i style="background:rgba(255,255,255,.4)"></i>Meta</span></span></h6><div class="rvt"><b id="rvn">$611,480</b><span>de $1,500,000 · <em id="rvp">42%</em> de la meta al día 13</span></div><div class="rvc"><div class="ry"><span>$1.5M</span><span>$1M</span><span>$500k</span><span>$0</span></div><svg viewBox="0 0 600 150" preserveAspectRatio="none" id="rvsvg"></svg></div><div class="ax rax"><span>1 dic</span><span>8</span><span>15</span><span>22</span><span>31 dic</span></div></div>
           </div>
         </div></div>
-      </div>
-      <p class="demo">Ejemplo ilustrativo con datos de ejemplo</p>
-    </div>
+    <p class="demo">Ejemplo ilustrativo con datos de ejemplo</p>
   </div>
 </section>
 
@@ -754,6 +744,34 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 /* Metodología: diagramas con el gris azulado de Clientes actuales */
 #metodologia .stg .ill{background:#17212A;box-shadow:inset 4px 4px 10px rgba(0,0,0,.5),inset -2px -2px 6px rgba(190,210,220,.08),0 0 0 6px rgba(255,255,255,.12)}
 @media(max-width:900px){#soluciones .sol-tx h3{margin-bottom:8px}#soluciones .sol-tx .d{margin-bottom:12px}}
+/* Portada: foto completa, fundida con el fondo, y el panel dentro del monitor */
+.hero{padding-bottom:64px}
+.foto{position:relative;z-index:0;width:100%;aspect-ratio:2000/1125;margin-top:-1vw;}
+.foto img{position:absolute;inset:0;width:100%;height:100%;display:block;filter:brightness(.9) contrast(1.04);-webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.25) 9%,#000 26%,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.25) 9%,#000 26%,#000 80%,transparent 100%)}
+.foto .mon{position:absolute;left:0;top:0;width:2000px;height:1125px;transform-origin:0 0;transform:scale(var(--k,.735));pointer-events:none}
+.foto .con{position:absolute;left:0;top:0;width:960px;height:450px;transform-origin:0 0;transform:matrix3d(1.2946216,0.10706733,0,0.0002245109,0.028660679,1.105954,0,9.9202369e-06,0,0,1,0,76.5,307.7,0,1);border-radius:5px;display:flex;flex-direction:column}
+.foto .con::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.07) 0,rgba(255,255,255,.02) 26%,transparent 42%),linear-gradient(270deg,rgba(255,190,120,.07),transparent 22%)}
+.foto .ap-c{flex:1;min-height:0}
+.foto .demo{position:absolute;left:0;right:0;bottom:2px;margin:0}
+/* acomodo del panel dentro del monitor: menos detalle y letra más grande */
+.foto .ap-h{height:48px;flex:none}.foto .ap-h h4{font-size:15px}.foto .ap-h .lg b,.foto .ap-h h4 span,.foto .ap-r .clk{display:inline}.foto .ap-h .lg{padding-right:14px}
+.foto .ap-c{padding:10px 12px 12px;grid-template-rows:auto minmax(0,1fr) minmax(0,1fr)}
+.foto .dp{grid-template-columns:repeat(5,minmax(0,1fr))}.foto .dt:nth-child(n){display:block}
+.foto .pn{padding:10px 13px;overflow:hidden}.foto .pn h6{font-size:12.5px}
+.foto .ch{grid-column:span 5}.foto .gg{grid-column:span 3}.foto .fd{grid-column:span 4}.foto .fn{grid-column:span 5}.foto .rvg{grid-column:span 7}
+.foto .ch svg{height:74px}.foto .ring{width:70px;height:70px}.foto .gg .gl{display:none}.foto .gg .ggw{justify-content:center}.foto .ring{width:94px;height:94px}
+.foto .feed{height:94px}.foto .feed time{display:none}.foto .feed li{font-size:12.5px}
+.foto .fnl{gap:6px;margin-top:8px}.foto .fnl .tr{height:18px}.foto .rvc,.foto .rvc svg{height:50px}.foto .rvt{margin-top:2px}
+@media(max-width:700px){
+.hero{padding-bottom:76px}.foto{margin-top:18px}
+.foto .con{width:480px;height:225px;transform:matrix3d(1.2946216,0.10706733,0,0.0002245109,0.028660679,1.105954,0,9.9202369e-06,0,0,1,0,76.5,307.7,0,1) scale(2)}
+.foto .ap-h{height:36px;padding:0 10px}.foto .ap-h .lg{border:0;padding:0}.foto .ap-h .lg b,.foto .ap-h h4 span,.foto .ap-r .clk{display:none}.foto .ap-h h4{font-size:18px}
+.foto .ap-c{padding:7px 9px 9px;gap:7px;grid-template-rows:auto minmax(0,1fr)}
+.foto .dp{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.foto .dt:nth-child(n+4),.foto .dt small,.foto .fd,.foto .fn,.foto .rvg,.foto .lgd,.foto .ax,.foto .ring small{display:none}
+.foto .dt{padding:6px 10px}.foto .dt b{font-size:27px}
+.foto .pn{padding:7px 10px}.foto .pn h6{font-size:15px}.foto .ch{grid-column:span 8}.foto .gg{grid-column:span 4}.foto .ch svg{height:62px;margin-top:4px}.foto .gg h6{display:none}.foto .ggw{margin:0}.foto .ring{width:84px;height:84px}.foto .ring span{font-size:24px}
+.foto .demo{font-size:10.5px;bottom:-22px}
+}
 /* Llegada a cada sección: mismo espacio visible arriba y abajo */
 @media(min-width:901px) and (min-height:620px){#problema,#soluciones,#metodologia,#clientes,#numeros{scroll-margin-top:-80px}}
 /* Calculadora: más ancha, a tamaño real (siempre menos ancha que Clientes) */
@@ -869,6 +887,9 @@ every(()=>{const k=["at","ve","pr","en"][Math.floor(Math.random()*4)];flash(k);V
 every(()=>{if(Math.random()<.5){FN[2][1]++}else{FN[3][1]=Math.min(FN[2][1],FN[3][1]+1)}drawFn()},4500,8500);
 every(()=>{const amt=Math.round(1500+Math.random()*6000);rvNow+=amt;drawRv()},3100,6200);
 if(!RM)setInterval(tickClk,1000);
+
+/* portada: el panel sigue el tamaño de la foto */
+{const f=$("#foto"),z=()=>f.style.setProperty("--k",f.clientWidth/2000);z();new ResizeObserver(z).observe(f)}
 
 /* scroll: top bar, parallax, rail */
 const hero=$("#inicio"),top=$("#top"),rn=$("#railnav"),endA=$("#endaur"),ng=$("#nglow");
