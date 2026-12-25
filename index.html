@@ -746,8 +746,8 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 @media(max-width:900px){#soluciones .sol-tx h3{margin-bottom:8px}#soluciones .sol-tx .d{margin-bottom:12px}}
 /* Portada: foto completa, fundida con el fondo, y el panel dentro del monitor */
 .hero{padding-bottom:64px}
-.foto{position:relative;z-index:0;width:100%;aspect-ratio:2000/1125;margin-top:-1vw;}
-.foto img{position:absolute;inset:0;width:100%;height:100%;display:block;filter:brightness(.9) contrast(1.04);-webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.25) 9%,#000 26%,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.25) 9%,#000 26%,#000 80%,transparent 100%)}
+.foto{position:relative;z-index:0;width:100%;aspect-ratio:2000/1125;margin-top:0;}
+.foto img{position:absolute;inset:0;width:100%;height:100%;display:block;filter:brightness(.9) contrast(1.04);-webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.03) 4%,rgba(0,0,0,.1) 8%,rgba(0,0,0,.23) 12%,rgba(0,0,0,.42) 16%,rgba(0,0,0,.63) 20%,rgba(0,0,0,.82) 25%,rgba(0,0,0,.95) 30%,#000 35%,#000 74%,rgba(0,0,0,.85) 81%,rgba(0,0,0,.5) 89%,rgba(0,0,0,.18) 95%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.03) 4%,rgba(0,0,0,.1) 8%,rgba(0,0,0,.23) 12%,rgba(0,0,0,.42) 16%,rgba(0,0,0,.63) 20%,rgba(0,0,0,.82) 25%,rgba(0,0,0,.95) 30%,#000 35%,#000 74%,rgba(0,0,0,.85) 81%,rgba(0,0,0,.5) 89%,rgba(0,0,0,.18) 95%,transparent 100%)}
 .foto .mon{position:absolute;left:0;top:0;width:2000px;height:1125px;transform-origin:0 0;transform:scale(var(--k,.735));pointer-events:none}
 .foto .con{position:absolute;left:0;top:0;width:1180px;height:540px;transform-origin:0 0;transform:matrix3d(1.0532515,0.087105625,0,0.00018265294,0.023883899,0.92162837,0,8.2668641e-06,0,0,1,0,76.5,307.7,0,1);border-radius:5px;display:flex;flex-direction:column}
 .foto .con::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.07) 0,rgba(255,255,255,.02) 26%,transparent 42%),linear-gradient(270deg,rgba(255,190,120,.07),transparent 22%)}
@@ -891,7 +891,13 @@ every(()=>{const amt=Math.round(1500+Math.random()*6000);rvNow+=amt;drawRv()},31
 if(!RM)setInterval(tickClk,1000);
 
 /* portada: el panel sigue el tamaño de la foto */
-{const f=$("#foto"),z=()=>f.style.setProperty("--k",f.clientWidth/2000);z();new ResizeObserver(z).observe(f)}
+{const f=$("#foto"),z=()=>f.style.setProperty("--k",f.clientWidth/2000);z();new ResizeObserver(z).observe(f);
+/* el desvanecido empieza a la mitad entre los botones y el borde de abajo de la ventana */
+const w=f.previousElementSibling,b=w.lastElementChild,m=()=>{if(innerWidth<701){f.style.marginTop="";return}
+  let y=b.offsetHeight,e=b;while(e){y+=e.offsetTop;e=e.offsetParent}
+  let t=w.offsetHeight;e=w;while(e){t+=e.offsetTop;e=e.offsetParent}
+  f.style.marginTop=Math.max(0,(y+innerHeight)/2-12-t)+"px"};
+m();addEventListener("resize",m,{passive:true});document.fonts&&document.fonts.ready.then(m)}
 
 /* scroll: top bar, parallax, rail */
 const hero=$("#inicio"),top=$("#top"),rn=$("#railnav"),endA=$("#endaur"),ng=$("#nglow");
