@@ -17,3 +17,9 @@ Valen aunque no puedas abrir Notion:
 - No mezcles los datos, cuentas ni claves de un cliente con los de otro.
 - No des nada por hecho sin comprobarlo. Antes de encender un cambio, pruébalo y guarda una copia de lo anterior.
 - Si algo falla de forma grave, apágalo, avisa a Dany y no lo vuelvas a encender sin su permiso.
+
+## Al empezar y al terminar
+
+- Al empezar una tarea: lee la última entrada de la Bitácora (https://app.notion.com/p/445db53f638081829645c220020e663d) y el pendiente en Notion. Dile a Dany en qué quedó y qué sigue.
+- Al terminar cada tema: actualiza el pendiente y la entrada de hoy en la Bitácora, de máximo cinco renglones.
+- Cuando Dany diga que terminaron por hoy: haz el cierre que describe "Cómo trabajamos". Si no hubo avance, no escribas nada.
