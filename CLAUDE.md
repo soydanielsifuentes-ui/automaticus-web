@@ -1,6 +1,6 @@
 # Instrucciones para Claude
 
-Antes de empezar, lee en Notion la página "Cómo trabajamos": https://app.notion.com/p/442db53f63808172a45bc8d9d8b22b84
+Antes de empezar, lee en Notion la página "SOP: Cómo trabajamos": https://app.notion.com/p/442db53f63808172a45bc8d9d8b22b84
 
 Si no puedes abrirla, dilo antes de seguir.
 
@@ -20,6 +20,6 @@ Valen aunque no puedas abrir Notion:
 
 ## Al empezar y al terminar
 
-- Al empezar una tarea: lee la última entrada de la Bitácora (https://app.notion.com/p/445db53f638081829645c220020e663d) y el pendiente en Notion. Dile a Dany en qué quedó y qué sigue.
-- Al terminar cada tema: actualiza el pendiente y la entrada de hoy en la Bitácora, de máximo cinco renglones.
+- Al empezar una tarea: lee la última entrada de la bitácora, al final de "SOP: Cómo trabajamos", y el pendiente en Notion. Dile a Dany en qué quedó y qué sigue.
+- Al terminar cada tema: actualiza el pendiente y la entrada de hoy en esa bitácora, de máximo cinco renglones.
 - Cuando Dany diga que terminaron por hoy: haz el cierre que describe "Cómo trabajamos". Si no hubo avance, no escribas nada.
